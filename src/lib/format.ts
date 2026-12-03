@@ -19,7 +19,7 @@ export function formatDateRange(start: string, end: string): string {
 
 export function getDeadlineStatus(deadline: string | null): {
   label: string;
-  tone: 'terracotta' | 'sage' | 'muted';
+  tone: 'coral' | 'violet' | 'muted';
   isOpen: boolean;
 } {
   if (!deadline) {
@@ -34,23 +34,23 @@ export function getDeadlineStatus(deadline: string | null): {
     return { label: `Closed (${deadline})`, tone: 'muted', isOpen: false };
   }
   if (days <= 21) {
-    return { label: `${days}d left (${deadline})`, tone: 'terracotta', isOpen: true };
+    return { label: `${days}d left (${deadline})`, tone: 'coral', isOpen: true };
   }
-  return { label: `${days}d left (${deadline})`, tone: 'sage', isOpen: true };
+  return { label: `${days}d left (${deadline})`, tone: 'violet', isOpen: true };
 }
 
 const DISCIPLINE_STYLES: Record<string, string> = {
-  'Molecular Biology': 'bg-[#E6F0EB] text-[#1A2421] border-[#B7D4C5]',
-  'Genetics & Genomics': 'bg-[#E6F0EB] text-[#1A2421] border-[#95D5B2]',
-  Microbiology: 'bg-[#EEF2E6] text-[#1A2421] border-[#C5D1B2]',
-  Neuroscience: 'bg-[#EBF1FE] text-[#1E3A8A] border-[#BFDBFE]',
-  Bioinformatics: 'bg-[#E8F4F8] text-[#0F4C5C] border-[#B8D8E3]',
-  'Ecology & Evolution': 'bg-[#E6F0EB] text-[#2D6A4F] border-[#B7D4C5]',
-  Immunology: 'bg-[#FCEAE6] text-[#9A3412] border-[#E5A99C]',
-  'Cell Biology': 'bg-[#EFECE3] text-[#1A2421] border-[#D6D1C4]',
-  Biotechnology: 'bg-[#EEF0F7] text-[#1E293B] border-[#CBD5E1]',
+  'Molecular Biology': 'bg-[#EEEDFE] text-[#26215C] border-[#D5D1FA]',
+  'Genetics & Genomics': 'bg-[#EEEDFE] text-[#534AB7] border-[#AFA9EC]',
+  Microbiology: 'bg-[#FEF3DF] text-[#26215C] border-[#F6D59A]',
+  Neuroscience: 'bg-[#E9E7FD] text-[#26215C] border-[#C9C4F7]',
+  Bioinformatics: 'bg-[#F4F2FF] text-[#534AB7] border-[#E4E1F5]',
+  'Ecology & Evolution': 'bg-[#EEEDFE] text-[#1C1838] border-[#E4E1F5]',
+  Immunology: 'bg-[#FCECE6] text-[#26215C] border-[#F6BEA9]',
+  'Cell Biology': 'bg-[#FEF3DF] text-[#1C1838] border-[#E4E1F5]',
+  Biotechnology: 'bg-[#EEEDFE] text-[#26215C] border-[#AFA9EC]',
 };
 
 export function getDisciplineBadgeClass(discipline: string): string {
-  return DISCIPLINE_STYLES[discipline] ?? 'bg-[#EFECE3] text-[#1A2421] border-[#D6D1C4]';
+  return DISCIPLINE_STYLES[discipline] ?? 'bg-[#EEEDFE] text-[#26215C] border-[#E4E1F5]';
 }

@@ -6,32 +6,36 @@ const sources = getMonitorSources();
 const recentChanges = getEventChanges(undefined, 20);
 ---
 
-<BaseLayout title="Monitor Status — BioNews Europe" activeNav="monitor">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 pb-6 border-b border-[#D6D1C4]">
+<BaseLayout title="Monitor Status — Ribo Europe" activeNav="monitor">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
       <div>
-        <h1 class="font-display text-3xl font-semibold tracking-[-0.015em] text-[#1A2421]">
+        <h1 class="text-3xl font-semibold tracking-[-0.02em] text-[#26215C]">
           Automated Source Monitors
         </h1>
-        <p class="mt-2 text-[15px] text-[#52605B] max-w-[65ch]">
+        <p class="mt-2 text-base text-[#5E5A78] max-w-[64ch]">
           Configured European biology societies and event aggregators monitored for new conferences and deadline changes.
         </p>
       </div>
       <button
         id="run-monitor-btn"
         type="button"
-        class="inline-flex items-center justify-center rounded-[2px] bg-[#1A2421] px-4 py-2.5 text-sm font-medium text-[#F7F5EF] hover:bg-[#2D6A4F] disabled:opacity-60 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-[#2D6A4F] focus-visible:outline-offset-2"
+        class="inline-flex items-center justify-center rounded-lg bg-[#534AB7] px-4 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#26215C] disabled:opacity-60 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-[#7F77DD] focus-visible:outline-offset-2"
       >
         Run Live Monitor Now
       </button>
     </div>
 
-    <div id="monitor-feedback" class="hidden mb-6 rounded-[2px] border border-[#B7D4C5] bg-[#E6F0EB] p-4 font-mono-tabular text-xs text-[#1A2421]"></div>
+    <svg class="block w-full h-[14px] mb-8" viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 7q12.5 -6 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0" fill="none" stroke="#EF9F27" stroke-width="2.5" />
+    </svg>
 
-    <div class="rounded-[2px] border border-[#D6D1C4] bg-[#FFFFFF] overflow-hidden mb-10">
+    <div id="monitor-feedback" class="hidden mb-6 rounded-2xl border border-[#AFA9EC] bg-[#EEEDFE] p-4 font-mono-tabular text-xs text-[#26215C]"></div>
+
+    <div class="rounded-2xl border border-[#E4E1F5] bg-[#FFFFFF] overflow-hidden mb-10">
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-          <thead class="bg-[#EFECE3] border-b border-[#D6D1C4] font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B]">
+          <thead class="bg-[#EEEDFE] border-b border-[#E4E1F5] font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#5E5A78]">
             <tr>
               <th class="px-5 py-3.5">Source</th>
               <th class="px-5 py-3.5">Adapter</th>
@@ -40,32 +44,32 @@ const recentChanges = getEventChanges(undefined, 20);
               <th class="px-5 py-3.5">Last Message</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#D6D1C4]">
+          <tbody class="divide-y divide-[#E4E1F5]">
             {sources.map((src) => (
-              <tr class="hover:bg-[#FAF8F3] transition-colors">
+              <tr class="hover:bg-[#FBFAFF] transition-colors">
                 <td class="px-5 py-4">
-                  <div class="font-medium text-[#1A2421]">{src.name}</div>
-                  <a href={src.url} target="_blank" rel="noopener noreferrer" class="font-mono-tabular text-xs text-[#1D4ED8] hover:underline">
+                  <div class="font-medium text-[#26215C]">{src.name}</div>
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" class="font-mono-tabular text-xs text-[#534AB7] hover:underline">
                     {src.url} ↗
                   </a>
                 </td>
-                <td class="px-5 py-4 font-mono-tabular text-xs text-[#52605B]">{src.adapter}</td>
+                <td class="px-5 py-4 font-mono-tabular text-xs text-[#5E5A78]">{src.adapter}</td>
                 <td class="px-5 py-4">
                   <span class:list={[
-                    'inline-flex items-center rounded-[2px] border px-2 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em]',
+                    'inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em]',
                     src.last_status === 'ok'
-                      ? 'bg-[#E6F0EB] text-[#2D6A4F] border-[#B7D4C5]'
+                      ? 'bg-[#EEEDFE] text-[#26215C] border-[#AFA9EC]'
                       : src.last_status === 'error'
-                        ? 'bg-[#FCEAE6] text-[#C84B31] border-[#E5A99C]'
-                        : 'bg-[#EFECE3] text-[#52605B] border-[#D6D1C4]'
+                        ? 'bg-[#FCECE6] text-[#B4232C] border-[#F6BEA9]'
+                        : 'bg-[#FBFAFF] text-[#5E5A78] border-[#E4E1F5]'
                   ]}>
                     {src.last_status}
                   </span>
                 </td>
-                <td class="px-5 py-4 font-mono-tabular text-xs text-[#52605B]">
+                <td class="px-5 py-4 font-mono-tabular text-xs text-[#5E5A78]">
                   {src.last_run_at ? src.last_run_at.slice(0, 16).replace('T', ' ') + ' UTC' : 'Never'}
                 </td>
-                <td class="px-5 py-4 text-xs text-[#52605B] max-w-xs">
+                <td class="px-5 py-4 text-xs text-[#5E5A78] max-w-xs">
                   {src.last_message ?? 'Awaiting first run'}
                 </td>
               </tr>
@@ -75,29 +79,29 @@ const recentChanges = getEventChanges(undefined, 20);
       </div>
     </div>
 
-    <div class="rounded-[2px] border border-[#D6D1C4] bg-[#FFFFFF] p-6">
-      <h2 class="font-display text-xl font-semibold text-[#1A2421] mb-4">Recent Change Log</h2>
+    <div class="rounded-2xl border border-[#E4E1F5] bg-[#FFFFFF] p-6">
+      <h2 class="text-xl font-semibold tracking-[-0.01em] text-[#26215C] mb-4">Recent Change Log</h2>
       {recentChanges.length > 0 ? (
-        <ul class="divide-y divide-dashed divide-[#D6D1C4]">
+        <ul class="divide-y divide-[#E4E1F5]">
           {recentChanges.map((ch) => (
             <li class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
               <div>
-                <span class="inline-block rounded-[2px] border border-[#D6D1C4] bg-[#EFECE3] px-2 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em] text-[#52605B] mr-2">
+                <span class="inline-block rounded border border-[#E4E1F5] bg-[#EEEDFE] px-2 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em] text-[#26215C] mr-2">
                   {ch.change_type.replace('_', ' ')}
                 </span>
-                <a href={`/events/${ch.event_slug}`} class="font-medium text-[#1A2421] hover:text-[#2D6A4F] underline">
+                <a href={`/events/${ch.event_slug}`} class="font-medium text-[#534AB7] hover:text-[#26215C] underline">
                   {ch.event_title}
                 </a>
-                <p class="text-xs text-[#52605B] mt-1">{ch.summary}</p>
+                <p class="text-xs text-[#5E5A78] mt-1">{ch.summary}</p>
               </div>
-              <time class="font-mono-tabular text-xs text-[#52605B] shrink-0">
+              <time class="font-mono-tabular text-xs text-[#5E5A78] shrink-0">
                 {ch.detected_at.slice(0, 16).replace('T', ' ')} UTC
               </time>
             </li>
           ))}
         </ul>
       ) : (
-        <p class="text-sm text-[#52605B]">No changes logged yet.</p>
+        <p class="text-sm text-[#5E5A78]">No changes logged yet.</p>
       )}
     </div>
   </div>

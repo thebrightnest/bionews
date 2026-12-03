@@ -15,67 +15,60 @@ const abs = getDeadlineStatus(event.abstract_deadline);
 const reg = getDeadlineStatus(event.registration_deadline);
 ---
 
-<BaseLayout title={`${event.title} — BioNews Europe`} activeNav="directory">
-  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10 py-8">
-    <nav aria-label="Breadcrumb" class="mb-6 font-mono-tabular text-xs uppercase tracking-wider text-[#52605B]">
-      <a href="/" class="hover:text-[#1A2421] underline">← Back to European Biology Events</a>
+<BaseLayout title={`${event.title} — Ribo Europe`} activeNav="directory">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8">
+    <nav aria-label="Breadcrumb" class="mb-6 font-mono-tabular text-xs uppercase tracking-wider text-[#5E5A78]">
+      <a href="/" class="text-[#534AB7] hover:text-[#26215C] underline">← Back to European Biology Events</a>
     </nav>
 
-    <div class="rounded-[2px] border border-[#D6D1C4] bg-[#FFFFFF] p-6 sm:p-8">
+    <div class="rounded-2xl border border-[#E4E1F5] bg-[#FFFFFF] p-6 sm:p-8">
       <div class="flex flex-wrap items-center gap-2 mb-4">
-        <span class:list={['inline-flex items-center rounded-[2px] border px-2.5 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em]', getDisciplineBadgeClass(event.discipline)]}>
+        <span class:list={['inline-flex items-center rounded border px-2.5 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em]', getDisciplineBadgeClass(event.discipline)]}>
           {event.discipline}
         </span>
-        <span class="inline-flex items-center rounded-[2px] border border-[#D6D1C4] bg-[#EFECE3] px-2.5 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em] text-[#52605B]">
-          {event.event_type}
-        </span>
-        <span class="inline-flex items-center rounded-[2px] border border-[#D6D1C4] bg-[#FAF8F3] px-2.5 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em] text-[#52605B]">
-          {event.format}
+        <span class="inline-flex items-center rounded border border-[#E4E1F5] bg-[#FBFAFF] px-2.5 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em] text-[#5E5A78]">
+          {event.event_type} · {event.format}
         </span>
       </div>
 
-      <h1 class="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.015em] text-[#1A2421] leading-[1.12]">
+      <h1 class="text-2xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#26215C] leading-[1.12]">
         {event.title}
       </h1>
 
-      <p class="mt-2.5 text-base font-medium text-[#52605B]">
-        Organized by <span class="text-[#1A2421]">{event.organizer}</span>
+      <p class="mt-2.5 text-base font-medium text-[#5E5A78]">
+        Organized by <span class="text-[#26215C]">{event.organizer}</span>
       </p>
 
-      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-dashed border-[#D6D1C4] py-5">
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-[#E4E1F5] py-5">
         <div>
-          <span class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B]">Dates</span>
-          <span class="mt-1 block font-mono-tabular text-sm font-medium text-[#1A2421]">
+          <span class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#5E5A78]">Dates</span>
+          <span class="mt-1 block font-mono-tabular text-sm font-medium text-[#26215C]">
             {formatDateRange(event.start_date, event.end_date)}
           </span>
         </div>
         <div>
-          <span class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B]">Location</span>
-          <span class="mt-1 block text-sm font-semibold text-[#1A2421]">
+          <span class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#5E5A78]">Location</span>
+          <span class="mt-1 block text-sm font-semibold text-[#26215C]">
             {event.city}, {event.country}
           </span>
-          {event.venue && <span class="block text-xs text-[#52605B] mt-0.5">{event.venue}</span>}
+          {event.venue && <span class="block text-xs text-[#5E5A78] mt-0.5">{event.venue}</span>}
         </div>
         <div>
-          <span class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B]">Key Deadlines</span>
-          <span class:list={[
-            'mt-1 block font-mono-tabular text-xs',
-            abs.tone === 'terracotta' ? 'text-[#C84B31] font-medium' : abs.tone === 'sage' ? 'text-[#2D6A4F]' : 'text-[#52605B]'
-          ]}>
+          <span class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#5E5A78]">Key Deadlines</span>
+          <span class="mt-1 flex items-center gap-1.5 font-mono-tabular text-xs text-[#26215C]">
+            {abs.tone === 'coral' && <span class="h-2 w-2 rounded-full bg-[#D85A30]" aria-hidden="true"></span>}
             Abstract: {abs.label}
           </span>
-          <span class:list={[
-            'mt-0.5 block font-mono-tabular text-xs',
-            reg.tone === 'terracotta' ? 'text-[#C84B31] font-medium' : reg.tone === 'sage' ? 'text-[#2D6A4F]' : 'text-[#52605B]'
-          ]}>
+          <span class="mt-0.5 flex items-center gap-1.5 font-mono-tabular text-xs text-[#26215C]">
+            {reg.tone === 'coral' && <span class="h-2 w-2 rounded-full bg-[#D85A30]" aria-hidden="true"></span>}
             Registration: {reg.label}
           </span>
         </div>
       </div>
 
       <div class="mt-6">
-        <h2 class="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B] mb-2">Overview</h2>
-        <p class="text-[15px] text-[#1A2421] leading-relaxed whitespace-pre-line max-w-[70ch]">{event.description}</p>
+        <h2 class="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#5E5A78] mb-2">Overview</h2>
+        <p class="text-base text-[#1C1838] leading-[1.65] whitespace-pre-line max-w-[64ch]">{event.description}</p>
       </div>
 
       <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -83,13 +76,13 @@ const reg = getDeadlineStatus(event.registration_deadline);
           href={event.website_url}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-[2px] bg-[#1A2421] px-4 py-2.5 text-sm font-medium text-[#F7F5EF] hover:bg-[#2D6A4F] transition-colors"
+          class="inline-flex items-center justify-center rounded-lg bg-[#534AB7] px-4 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#26215C] transition-colors"
         >
           Official Conference Website ↗
         </a>
         <a
           href={`/api/events.ics?slug=${event.slug}`}
-          class="inline-flex items-center justify-center rounded-[2px] border border-[#D6D1C4] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#1A2421] hover:bg-[#EFECE3] transition-colors"
+          class="inline-flex items-center justify-center rounded-lg border border-[#E4E1F5] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#26215C] hover:bg-[#EEEDFE] transition-colors"
         >
           Add to Calendar (.ics)
         </a>
@@ -98,13 +91,13 @@ const reg = getDeadlineStatus(event.registration_deadline);
 
     <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
       {event.lat !== null && event.lng !== null && (
-        <div class="rounded-[2px] border border-[#D6D1C4] bg-[#FFFFFF] overflow-hidden">
-          <div class="px-4 py-3 border-b border-[#D6D1C4] bg-[#EFECE3]">
-            <h2 class="font-mono-tabular text-xs font-medium uppercase tracking-[0.08em] text-[#1A2421]">Location Map — {event.city}, {event.country}</h2>
+        <div class="rounded-2xl border border-[#E4E1F5] bg-[#FFFFFF] overflow-hidden">
+          <div class="px-4 py-3 border-b border-[#E4E1F5] bg-[#EEEDFE]">
+            <h2 class="font-mono-tabular text-xs font-medium uppercase tracking-[0.08em] text-[#26215C]">Location Map — {event.city}, {event.country}</h2>
           </div>
           <div
             id="detail-map"
-            class="h-64 w-full bg-[#EFECE3]"
+            class="h-64 w-full bg-[#FBFAFF]"
             data-lat={event.lat}
             data-lng={event.lng}
             data-title={event.title}
@@ -112,31 +105,31 @@ const reg = getDeadlineStatus(event.registration_deadline);
         </div>
       )}
 
-      <div class="rounded-[2px] border border-[#D6D1C4] bg-[#FFFFFF] p-5">
-        <h2 class="font-mono-tabular text-xs font-medium uppercase tracking-[0.08em] text-[#1A2421] mb-3">Monitor &amp; Verification Log</h2>
-        <dl class="text-xs text-[#52605B] space-y-1.5 mb-4 pb-4 border-b border-dashed border-[#D6D1C4]">
+      <div class="rounded-2xl border border-[#E4E1F5] bg-[#FFFFFF] p-5">
+        <h2 class="font-mono-tabular text-xs font-medium uppercase tracking-[0.08em] text-[#26215C] mb-3">Monitor &amp; Verification Log</h2>
+        <dl class="text-xs text-[#5E5A78] space-y-1.5 mb-4 pb-4 border-b border-[#E4E1F5]">
           <div class="flex justify-between gap-2">
             <dt>Source</dt>
-            <dd class="font-medium text-[#1A2421]">{event.source_name}</dd>
+            <dd class="font-medium text-[#26215C]">{event.source_name}</dd>
           </div>
           <div class="flex justify-between gap-2">
             <dt>Last Verified</dt>
-            <dd class="font-mono-tabular text-[#1A2421]">{event.last_checked_at.slice(0, 16).replace('T', ' ')} UTC</dd>
+            <dd class="font-mono-tabular text-[#26215C]">{event.last_checked_at.slice(0, 16).replace('T', ' ')} UTC</dd>
           </div>
         </dl>
 
         {changes.length > 0 ? (
           <ul class="space-y-2.5">
             {changes.map((c) => (
-              <li class="text-xs border-l border-[#2D6A4F] pl-3 py-0.5">
-                <span class="font-mono-tabular uppercase tracking-wider font-medium text-[#1A2421]">{c.change_type.replace('_', ' ')}</span>
-                <p class="text-[#52605B] mt-0.5">{c.summary}</p>
-                <time class="font-mono-tabular text-[11px] text-[#52605B]">{c.detected_at.slice(0, 10)}</time>
+              <li class="text-xs border-l border-[#7F77DD] pl-3 py-0.5">
+                <span class="font-mono-tabular uppercase tracking-wider font-medium text-[#26215C]">{c.change_type.replace('_', ' ')}</span>
+                <p class="text-[#5E5A78] mt-0.5">{c.summary}</p>
+                <time class="font-mono-tabular text-[11px] text-[#5E5A78]">{c.detected_at.slice(0, 10)}</time>
               </li>
             ))}
           </ul>
         ) : (
-          <p class="text-xs text-[#52605B]">No change events recorded yet.</p>
+          <p class="text-xs text-[#5E5A78]">No change events recorded yet.</p>
         )}
       </div>
     </div>
@@ -159,8 +152,8 @@ const reg = getDeadlineStatus(event.registration_deadline);
         }).addTo(map);
         L.circleMarker([lat, lng], {
           radius: 8,
-          fillColor: '#1A2421',
-          color: '#2D6A4F',
+          fillColor: '#534AB7',
+          color: '#26215C',
           weight: 2,
           opacity: 1,
           fillOpacity: 0.92,

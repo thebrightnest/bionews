@@ -37,15 +37,16 @@ Unlike generic event aggregators or static society calendars, BioNews Europe com
 
 ## Brand Commitments
 
-- **Name:** BioNews Europe (with *Life Sciences Monitor* subtitle in the directory header).
-- **Editorial Voice:** Knowledgeable, scientifically rigorous, clear, and accessible without gatekeeping.
-- **Visual Direction:** Open for a new visual system inspired by contemporary trends in scientific communication and life sciences (replacing the interim starter Tailwind emerald/slate styling).
+- **Name & Brandbook:** **Ribo** (*"Genetics, translated."* — Brandbook v1.0 in `docs/brand/index.html`, Editor: Daniela Rocha), governing the BioNews Europe directory, editorial/newsletter surfaces, and social templates. Write `Ribo` (capital R) in running text and `ribo` (lowercase) in the logo; never `RIBO`, `Ribo's site`, or `The Ribo`.
+- **Logo Assets:** Nine-variant SVG logo system in `docs/brand/logos/` generated from `docs/brand/build-logos.mjs`.
+- **Editorial Voice:** *"A friend who aced genetics"* — curious, warm, scientifically rigorous, clear, and accessible without gatekeeping.
 
 ## Evidence on Hand
 
 - Live Astro codebase in `src/pages/index.astro`, `src/layouts/BaseLayout.astro`, `src/styles/global.css`, `src/lib/scrapers/`, and `src/db/seed.ts`.
+- Ribo Brandbook v1.0 (`docs/brand/index.html`), logo generator (`docs/brand/build-logos.mjs`), and SVG logo family (`docs/brand/logos/`).
 - Reference profile and editorial architecture in `/Users/pedrorocha/Downloads/daniela-profile-and-bionews-setup.md` (Daniela Gonçalves Rocha's scientific background, BioEvents Europe spec, and editorial/newsletter/social format structures).
-- *Absences:* No existing `DESIGN.md`, no live analytics data connected in this repo, and no custom photography or illustration assets committed yet.
+- *Absences:* No live analytics data connected in this repo, and no custom photography assets committed yet.
 
 ## Product Principles
 

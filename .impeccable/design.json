@@ -1,57 +1,64 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T22:25:00Z",
-  "title": "Design System: BioNews Europe",
+  "generatedAt": "2026-12-03T23:08:00Z",
+  "title": "Design System: Ribo (BioNews Europe)",
   "extensions": {
     "colorMeta": {
-      "lichen-slate": {
+      "lilac": {
         "role": "primary",
-        "displayName": "Lichen Slate",
-        "canonical": "#1A2421",
-        "tonalRamp": ["#0D1210", "#1A2421", "#283632", "#3B4F49", "#546D66", "#78928B", "#A6BCB6", "#D9E5E1"]
+        "displayName": "Lilac (Large Subunit)",
+        "canonical": "#7F77DD",
+        "tonalRamp": ["#26215C", "#3E368A", "#534AB7", "#6960CC", "#7F77DD", "#9A93E6", "#AFA9EC", "#EEEDFE"]
       },
-      "chlorophyll-sage": {
+      "violet": {
         "role": "primary",
-        "displayName": "Chlorophyll Sage",
-        "canonical": "#2D6A4F",
-        "tonalRamp": ["#112B20", "#1E4835", "#2D6A4F", "#408A68", "#5FA886", "#88C3A7", "#B7DEC9", "#E6F0EB"]
+        "displayName": "Violet (Small Subunit)",
+        "canonical": "#534AB7",
+        "tonalRamp": ["#1C1838", "#2B2563", "#3D368C", "#534AB7", "#6B63C9", "#8B84D9", "#B3AED6", "#EEEDFE"]
       },
-      "terracotta-wax": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#26215C",
+        "tonalRamp": ["#14112B", "#1D1940", "#26215C", "#3A347A", "#534AB7", "#7F77DD", "#AFA9EC", "#F1EFFC"]
+      },
+      "mrna-amber": {
         "role": "secondary",
-        "displayName": "Terracotta Wax",
-        "canonical": "#C84B31",
-        "tonalRamp": ["#4D190E", "#7D2B1A", "#A63B24", "#C84B31", "#DC6B53", "#EA927E", "#F4BCAE", "#FCEAE6"]
+        "displayName": "mRNA Amber",
+        "canonical": "#EF9F27",
+        "tonalRamp": ["#5C3A06", "#8A580B", "#B87812", "#D98E1C", "#EF9F27", "#F4B655", "#F8CE88", "#FDF1D6"]
       },
-      "cobalt-citation": {
-        "role": "tertiary",
-        "displayName": "Cobalt Citation",
-        "canonical": "#1D4ED8",
-        "tonalRamp": ["#0F225E", "#163494", "#1D4ED8", "#3B6CE8", "#678EF0", "#95B2F5", "#C3D5FA", "#EBF1FE"]
+      "amino-coral": {
+        "role": "secondary",
+        "displayName": "Amino Coral",
+        "canonical": "#D85A30",
+        "tonalRamp": ["#571E0C", "#822F15", "#AE4220", "#D85A30", "#E47A56", "#F0997B", "#F6BEA9", "#FCECE6"]
       },
-      "archival-cotton": {
+      "page-light": {
         "role": "neutral",
-        "displayName": "Archival Cotton",
-        "canonical": "#F7F5EF",
-        "tonalRamp": ["#2A2823", "#4A473F", "#6E6A60", "#948F83", "#B8B3A6", "#D6D1C4", "#EFECE3", "#F7F5EF"]
+        "displayName": "Page Light",
+        "canonical": "#FBFAFF",
+        "tonalRamp": ["#1C1838", "#3B3759", "#5E5A78", "#8985A3", "#B3AED6", "#E4E1F5", "#EEEDFE", "#FBFAFF"]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display (Newsreader)", "purpose": "Directory hero, editorial lead headlines, and social cover titles." },
-      "headline": { "displayName": "Headline (Newsreader)", "purpose": "Section headers, Top Story, and Deep Dive headings." },
-      "title": { "displayName": "Title (Newsreader)", "purpose": "Specimen event card titles and Quick Bite headers." },
-      "body": { "displayName": "Body (IBM Plex Sans)", "purpose": "Descriptions, newsletter prose, and filter controls." },
-      "label": { "displayName": "Label (IBM Plex Mono)", "purpose": "Taxonomy chips, deadline stamps, KPIs, and coordinates." }
+      "display": { "displayName": "Display (IBM Plex Sans)", "purpose": "Hero headlines and large editorial titles." },
+      "headline": { "displayName": "Headline (IBM Plex Sans)", "purpose": "Section headers and Cut titles (32px+)." },
+      "title": { "displayName": "Title (IBM Plex Sans)", "purpose": "Card titles and event headings." },
+      "editorial": { "displayName": "Editorial (Newsreader Italic)", "purpose": "Taglines, pull quotes, and editorial voice." },
+      "body": { "displayName": "Body (IBM Plex Sans)", "purpose": "Running prose (64ch max measure) and UI copy." },
+      "label": { "displayName": "Label (IBM Plex Mono)", "purpose": "Uppercase section labels, DOIs, preprints, and codon data." }
     },
     "shadows": [
-      { "name": "flat-default", "value": "none", "purpose": "Surfaces remain flat at rest; depth comes from 1px hairline borders and tonal paper steps." }
+      { "name": "flat-default", "value": "none", "purpose": "Surfaces are flat; drop shadows and glows are prohibited by the brandbook." }
     ],
     "motion": [
-      { "name": "snap-crisp", "value": "150ms cubic-bezier(0.2, 0, 0, 1)", "purpose": "Fast, understated border and background state transitions." }
+      { "name": "bead-pop", "value": "1.2s infinite ease-in-out", "purpose": "Staggered 4-bead amino-acid loader (disabled under prefers-reduced-motion)." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
       { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
+      { "name": "lg", "value": "1040px" },
       { "name": "xl", "value": "1280px" }
     ]
   },
@@ -60,98 +67,91 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Primary filter and submission action in deep lichen-slate.",
-      "html": "<button class=\"ds-btn-primary\">Apply Filters</button>",
-      "css": ".ds-btn-primary { background: #1A2421; color: #F7F5EF; border: 1px solid #1A2421; border-radius: 2px; padding: 10px 18px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 150ms cubic-bezier(0.2,0,0,1); } .ds-btn-primary:hover { background: #2D6A4F; border-color: #2D6A4F; } .ds-btn-primary:focus-visible { outline: 2px solid #2D6A4F; outline-offset: 2px; }"
+      "description": "Violet primary CTA button with white text (6.9:1 contrast).",
+      "html": "<button class=\"ds-btn-primary\">Explore Events</button>",
+      "css": ".ds-btn-primary { background: #534AB7; color: #FFFFFF; border: 1px solid #534AB7; border-radius: 8px; padding: 10px 18px; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 150ms ease; } .ds-btn-primary:hover { background: #26215C; border-color: #26215C; } .ds-btn-primary:focus-visible { outline: 2px solid #7F77DD; outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Secondary export and reset button on specimen-white.",
+      "description": "White secondary action button with hairline lavender border.",
       "html": "<button class=\"ds-btn-secondary\">Export iCal</button>",
-      "css": ".ds-btn-secondary { background: #FFFFFF; color: #1A2421; border: 1px solid #D6D1C4; border-radius: 2px; padding: 10px 16px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 150ms cubic-bezier(0.2,0,0,1); } .ds-btn-secondary:hover { background: #EFECE3; } .ds-btn-secondary:focus-visible { outline: 2px solid #2D6A4F; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { background: #FFFFFF; color: #26215C; border: 1px solid #E4E1F5; border-radius: 8px; padding: 10px 16px; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 150ms ease; } .ds-btn-secondary:hover { background: #EEEDFE; } .ds-btn-secondary:focus-visible { outline: 2px solid #7F77DD; outline-offset: 2px; }"
     },
     {
-      "name": "Urgent Deadline Stamp",
+      "name": "mRNA Ribbon Divider",
+      "kind": "custom",
+      "description": "Wavy amber mRNA section divider derived from the Ribo logo.",
+      "html": "<svg class=\"ds-ribbon\" viewBox=\"0 0 300 14\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0 7q10 -6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0\" fill=\"none\" stroke=\"#EF9F27\" stroke-width=\"2.5\"/></svg>",
+      "css": ".ds-ribbon { display: block; width: 100%; height: 14px; }"
+    },
+    {
+      "name": "Amino-Acid Bead List",
+      "kind": "custom",
+      "description": "Three-item summary list using coral amino-acid bead markers.",
+      "html": "<ul class=\"ds-beads\"><li>3 things in gene editing this week</li><li>One explainer</li><li>One deadline you can't miss</li></ul>",
+      "css": ".ds-beads { list-style: none; padding: 0; margin: 0; font-family: 'IBM Plex Sans', sans-serif; color: #1C1838; } .ds-beads li { position: relative; padding-left: 24px; margin-bottom: 8px; } .ds-beads li::before { content: ''; position: absolute; left: 4px; top: 0.55em; width: 10px; height: 10px; border-radius: 50%; background: #D85A30; }"
+    },
+    {
+      "name": "Codon & Amino Sequence Chips",
       "kind": "chip",
-      "refersTo": "stamp-urgent",
-      "description": "Terracotta-wax stamp reserved for closing abstract deadlines.",
-      "html": "<span class=\"ds-stamp-urgent\">ABSTRACT IN 6D</span>",
-      "css": ".ds-stamp-urgent { display: inline-block; background: #FCEAE6; color: #C84B31; border: 1px solid #E5A99C; border-radius: 2px; padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }"
+      "refersTo": "chip-codon",
+      "description": "Monospace sequence pills tinted in mRNA amber and amino coral.",
+      "html": "<div class=\"ds-seq\"><span class=\"ds-codon\">AUG GCC UUU</span> → <span class=\"ds-aa\">Met · Ala · Phe</span></div>",
+      "css": ".ds-seq { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #1C1838; } .ds-codon { background: rgba(239, 159, 39, 0.24); border-radius: 4px; padding: 2px 6px; } .ds-aa { background: rgba(216, 90, 48, 0.18); border-radius: 4px; padding: 2px 6px; }"
     },
     {
-      "name": "Discipline Taxonomy Tag",
-      "kind": "chip",
-      "refersTo": "tag-discipline",
-      "description": "Sage-wash taxonomy label for life-science disciplines.",
-      "html": "<span class=\"ds-tag-discipline\">MOLECULAR BIOLOGY</span>",
-      "css": ".ds-tag-discipline { display: inline-block; background: #E6F0EB; color: #1A2421; border: 1px solid #B7D4C5; border-radius: 2px; padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }"
-    },
-    {
-      "name": "Specimen Event Card",
+      "name": "Ribo Surface Card",
       "kind": "card",
-      "description": "Core conference card with discipline tag, deadline stamp, Newsreader title, and dashed monospace footer.",
-      "html": "<article class=\"ds-specimen-card\"><div class=\"ds-specimen-top\"><span class=\"ds-tag-discipline\">MOLECULAR BIOLOGY</span><span class=\"ds-stamp-urgent\">ABSTRACT IN 6D</span></div><h3 class=\"ds-specimen-title\">EMBO Workshop: Synthetic &amp; Systems Biology</h3><div class=\"ds-specimen-meta\"><span>Heidelberg, DE · 14–17 Oct</span><span>EMBL · Verified 2h ago</span></div></article>",
-      "css": ".ds-specimen-card { background: #FFFFFF; border: 1px solid #D6D1C4; border-radius: 2px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; transition: border-color 150ms cubic-bezier(0.2,0,0,1); } .ds-specimen-card:hover { border-color: #2D6A4F; } .ds-specimen-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .ds-specimen-title { margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 20px; font-weight: 600; color: #1A2421; line-height: 1.25; } .ds-specimen-meta { border-top: 1px dashed #D6D1C4; padding-top: 8px; display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #52605B; font-variant-numeric: tabular-nums; }"
-    },
-    {
-      "name": "Search Filter Input",
-      "kind": "input",
-      "description": "Crisp archival search field for conference queries.",
-      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Search conferences, cities, or organisms…\" />",
-      "css": ".ds-input { width: 100%; background: #FAF8F3; color: #1A2421; border: 1px solid #D6D1C4; border-radius: 2px; padding: 9px 12px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; } .ds-input::placeholder { color: #52605B; } .ds-input:focus { outline: none; border-color: #2D6A4F; box-shadow: 0 0 0 2px rgba(45,106,79,0.2); }"
-    },
-    {
-      "name": "Primary Top Navigation",
-      "kind": "nav",
-      "description": "Committed lichen-slate top bar with chlorophyll-sage active tab.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-active\" href=\"#\">Directory &amp; Map</a><a class=\"ds-nav-link\" href=\"#\">Monitor Status</a><a class=\"ds-nav-link\" href=\"#\">iCal Feed</a></nav>",
-      "css": ".ds-nav { background: #1A2421; padding: 12px 20px; display: flex; gap: 8px; border-bottom: 2px solid #2D6A4F; } .ds-nav-link { color: #CBD5E1; text-decoration: none; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; padding: 7px 14px; border-radius: 2px; border: 1px solid transparent; transition: color 150ms, background 150ms; } .ds-nav-link:hover { color: #FFFFFF; } .ds-nav-active { background: #2D6A4F; color: #F7F5EF; border-color: #95D5B2; font-weight: 500; }"
+      "description": "Flat white card with 16px radius and hairline lavender border.",
+      "html": "<article class=\"ds-ribo-card\"><span class=\"ds-card-label\">DOI 10.1038/s41586 · PREPRINT</span><h3 class=\"ds-card-title\">Prime editing just got smaller</h3><p class=\"ds-card-body\">A compact editor fits in a single viral vector for targeted delivery.</p></article>",
+      "css": ".ds-ribo-card { background: #FFFFFF; border: 1px solid #E4E1F5; border-radius: 16px; padding: 20px; } .ds-card-label { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A78; margin-bottom: 8px; } .ds-card-title { margin: 0 0 6px; font-family: 'IBM Plex Sans', sans-serif; font-size: 18px; font-weight: 600; color: #1C1838; } .ds-card-body { margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; line-height: 1.6; color: #5E5A78; }"
     }
   ],
   "narrative": {
-    "northStar": "The Nordic Herbarium & Specimen Index",
-    "overview": "BioNews Europe treats European life-science discovery with the quiet authority of a curated botanical collection and the precision of a modern research index. Instead of generic light-gray SaaS cards or clinical hospital minimalism, the system pairs warm archival cotton grounds with deep lichen-slate structural framing, crisp 1px hairline rules, and high-contrast specimen tags that surface abstract deadlines and taxonomic disciplines at a glance.\n\nThis guideline governs three connected surfaces as one coherent publication family: the Web App & Directory (Astro conference directory, multi-facet filters, Leaflet map, and /monitor status dashboard), the Editorial Blog & Weekly Newsletter (5-part reading architecture with Top Story, Quick Bites, and Deep Dive), and Social & Visual Templates (1080x1350 Instagram cards, carousels, and 9:16 Reels). Across all three, typography and color do real informational work—separating editorial narrative from tabular scientific metadata.",
+    "northStar": "The Ribosome Translator",
+    "overview": "Ribo (\"Genetics, translated.\") is built around a single biological metaphor: the ribosome reads genetic code and translates it into working protein. Every visual element in the system—from the split two-subunit wordmark to the wavy mRNA section dividers and coral amino-acid beads—embodies that translation from raw scientific literature into clear, human knowledge for the next generation of biologists.\n\nReplacing the earlier green/botanical palette, Ribo sets itself apart from conventional green-and-blue science branding through a disciplined purple architecture (lilac, violet, and deep ink) paired with mrna-amber for code and amino-coral for output. This guideline governs the Web App & Directory (Astro conference directory, filters, Leaflet map, /monitor), the Editorial Blog & Weekly Newsletter, and Social & Visual Templates (1080x1350 and 1080x1920), alongside the authoritative SVG logo family in docs/brand/logos/.",
     "keyCharacteristics": [
-      "Warm archival cotton ground paired with a committed deep lichen-slate navigation shell",
-      "Editorial serif headings (Newsreader) contrasted against tabular monospace metadata (IBM Plex Mono)",
-      "Flat, unshadowed surfaces structured by crisp 1px solid and dashed hairline dividers",
-      "Terracotta-wax (#C84B31) reserved strictly for urgent abstract cutoffs, critical monitor alerts, and breaking-discovery callouts",
-      "Scientific nomenclature discipline: italicized binomials (Escherichia coli), italicized genes (TP53), roman proteins (p53), and tabular-numeral countdowns"
+      "Clean purple-tinted off-white ground (#FBFAFF) and crisp white cards (#FFFFFF) with 1px solid #E4E1F5 borders (plus full dark-mode parity on #14112B / #1D1940)",
+      "Three-voice typography: IBM Plex Sans for headlines and body, Newsreader Italic for taglines and editorial quotes, and IBM Plex Mono for labels, DOIs, and biological sequences",
+      "Three signature graphic motifs derived directly from the logo: the wavy amber mRNA ribbon, coral amino-acid beads (lists in threes, like codons), and The Cut two-tone split display heading",
+      "Strictly flat, unshadowed surfaces—drop shadows, glows, and green brand mash-ups are explicitly prohibited",
+      "Nine-variant SVG logo system (docs/brand/logos/) generated from a single geometry via docs/brand/build-logos.mjs"
     ],
     "rules": [
       {
-        "name": "The Specimen Stamp Rule",
-        "body": "Terracotta-wax (#C84B31) is reserved exclusively for time-critical abstract deadlines, degraded monitor alerts, and breaking-discovery flags. Never use it for decorative icons or neutral buttons—its rarity makes urgency unmistakable.",
+        "name": "The 60/25/10/5 Proportion Rule",
+        "body": "Keep 60% of every layout in white or mist, 25% in lilac/violet, 10% in deep ink, and 5% in mRNA amber and amino coral. Never let amber or coral dominate a page.",
         "section": "colors"
       },
       {
-        "name": "The Archival Ground Rule",
-        "body": "Never place pure #000000 text on #FFFFFF across full pages. Anchor the reading and directory canvas in archival-cotton (#F7F5EF) with lichen-slate (#1A2421) ink to eliminate clinical glare during long research sessions.",
+        "name": "The Contrast & No-Green Rule",
+        "body": "Never use mrna-amber for text on white (2.2:1), and never use amino-coral for small body text (3.9:1). Never recolor the logo or primary UI in green—science branding defaults to green/blue, and Ribo owns purple.",
         "section": "colors"
       },
       {
-        "name": "The Taxonomic Precision Rule",
-        "body": "Italicize all binomial species names (Felis catus, Escherichia coli) and gene symbols (TP53, cas9) in Newsreader or IBM Plex Sans italic; keep protein names (p53, Cas9) roman. Set all deadline countdowns, KPI totals, and geographic coordinates in IBM Plex Mono with tabular numerals.",
+        "name": "The Wordmark Isolation Rule",
+        "body": "The ribo wordmark is custom lettering and is never typed out in any font. Always render from docs/brand/logos/*.svg with a minimum clear space of half the x-height (height of the \"o\") on every side.",
         "section": "typography"
       },
       {
-        "name": "The Flat-By-Default Rule",
-        "body": "Cards, filter bars, and KPI tiles have zero box-shadow at rest. Interactive focus and hover states respond with border color shifts (hairline-stone -> chlorophyll-sage) or crisp 2px focus rings—never fuzzy elevation lifts.",
+        "name": "The Zero-Shadow Rule",
+        "body": "Never apply drop shadows, outer glows, or blur effects to cards or logos. Depth is strictly tonal and border-driven.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do use IBM Plex Mono with tabular-nums for all event counts, deadline countdowns, and geographic coordinates.",
-      "Do reserve terracotta-wax (#C84B31) strictly for closing abstract deadlines, critical monitor failures, and breaking-news headers.",
-      "Do preserve the 1px dashed #D6D1C4 metadata footer separator on event cards, Deep Dive boxes, and social templates.",
-      "Do maintain WCAG AA contrast (>=4.5:1) across all text on archival-cotton, herbarium-cream, and lichen-slate."
+      "Do generate logo variants only by editing docs/brand/build-logos.mjs and running node docs/brand/build-logos.mjs.",
+      "Do maintain half-x-height clear space around every logo placement and respect minimum widths (120px primary, 80px compact, 32px symbol).",
+      "Do use ribo-logo-mono-white.svg over photography, video, or busy backgrounds.",
+      "Do pair IBM Plex Mono (tabular-nums) with explicit PREPRINT flags and primary DOIs."
     ],
     "donts": [
-      "Don't use generic 9999px pill badges or heavy box-shadow drop shadows on cards.",
-      "Don't place pure #000000 ink on #FFFFFF backgrounds for full-page reading or directory layouts.",
-      "Don't mix decorative illustrations or unverified claims into the directory or editorial templates without primary DOI/source attribution."
+      "Don't swap the two subunits (the lighter lilac large subunit always sits on top), remove the cut, or move the mRNA ribbon outside the cut.",
+      "Don't recolor the brand in green or create brand mash-ups—stay strictly within the Ribo purple/amber/coral palette.",
+      "Don't stretch, squash, rotate, or add drop shadows/glows to the logo or UI cards.",
+      "Don't use mrna-amber (2.2:1) or amino-coral (3.9:1) for small body text on white backgrounds."
     ]
   }
 }

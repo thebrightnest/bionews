@@ -33,7 +33,7 @@ docs/
 - **Pages & API routes (`src/pages/`)** call `src/db/` and `src/lib/` helpers; never embed raw SQL in `.astro` templates.
 - **Database (`src/db/`)** owns schema initialization and queries; uses `node:sqlite` (`DatabaseSync`).
 - **Scrapers (`src/lib/scrapers/`)** normalize external HTML/JSON into typed event inputs and never throw unhandled across the batch.
-- **Visual System:** All UI work must follow [DESIGN.md](DESIGN.md) ("The Nordic Herbarium & Specimen Index").
+- **Visual System:** All UI work must follow [DESIGN.md](DESIGN.md) and the [Ribo Brandbook](docs/brand/index.html) ("Genetics, translated.").
 
 ## Tooling Reference
 

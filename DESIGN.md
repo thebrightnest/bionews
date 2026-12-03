@@ -1,213 +1,228 @@
 ---
-name: BioNews Europe
-description: "A living European life-sciences conference index, editorial digest, and visual system inspired by Nordic botanical herbaria and specimen indices."
+name: Ribo (BioNews Europe)
+description: "Genetics, translated. A ribosome-inspired visual system pairing lilac/violet/ink editorial clarity with amber mRNA ribbons and coral amino-acid accents."
 colors:
-  lichen-slate: "#1A2421"
-  chlorophyll-sage: "#2D6A4F"
-  seafoam-tint: "#95D5B2"
-  terracotta-wax: "#C84B31"
-  terracotta-tint: "#FCEAE6"
-  cobalt-citation: "#1D4ED8"
-  archival-cotton: "#F7F5EF"
-  herbarium-cream: "#EFECE3"
-  specimen-white: "#FFFFFF"
-  hairline-stone: "#D6D1C4"
-  moss-muted: "#52605B"
-  sage-wash: "#E6F0EB"
+  lilac: "#7F77DD"
+  violet: "#534AB7"
+  ink: "#26215C"
+  mrna-amber: "#EF9F27"
+  amino-coral: "#D85A30"
+  mist: "#EEEDFE"
+  haze: "#AFA9EC"
+  coral-light: "#F0997B"
+  page-light: "#FBFAFF"
+  surface-white: "#FFFFFF"
+  text-light: "#1C1838"
+  muted-light: "#5E5A78"
+  line-light: "#E4E1F5"
+  dont-red: "#B4232C"
+  page-dark: "#14112B"
+  surface-dark: "#1D1940"
+  text-dark: "#F1EFFC"
+  muted-dark: "#B3AED6"
+  line-dark: "#332E5E"
 typography:
   display:
-    fontFamily: "Newsreader, Georgia, serif"
-    fontSize: "2.375rem"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "2.5rem"
     fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-0.015em"
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Newsreader, Georgia, serif"
-    fontSize: "1.5rem"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "1.875rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Newsreader, Georgia, serif"
-    fontSize: "1.25rem"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "-0.005em"
-  body:
-    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.9375rem"
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  editorial:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "1.75rem"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.3
+    letterSpacing: "0em"
+  body:
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.65
     letterSpacing: "0em"
   label:
-    fontFamily: "IBM Plex Mono, ui-monospace, SFMono-Regular, monospace"
-    fontSize: "0.6875rem"
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.08em"
 rounded:
-  none: "0px"
-  xs: "2px"
-  sm: "4px"
-  md: "6px"
+  xs: "4px"
+  sm: "8px"
+  md: "14px"
+  lg: "16px"
+  full: "9999px"
 spacing:
   xs: "4px"
   sm: "8px"
   md: "16px"
-  lg: "24px"
-  xl: "40px"
+  lg: "28px"
+  xl: "72px"
 components:
   button-primary:
-    backgroundColor: "{colors.lichen-slate}"
-    textColor: "{colors.archival-cotton}"
-    rounded: "{rounded.xs}"
+    backgroundColor: "{colors.violet}"
+    textColor: "{colors.surface-white}"
+    rounded: "{rounded.sm}"
     padding: "10px 18px"
   button-primary-hover:
-    backgroundColor: "{colors.chlorophyll-sage}"
+    backgroundColor: "{colors.ink}"
   button-secondary:
-    backgroundColor: "{colors.specimen-white}"
-    textColor: "{colors.lichen-slate}"
-    rounded: "{rounded.xs}"
+    backgroundColor: "{colors.surface-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
     padding: "10px 16px"
-  stamp-urgent:
-    backgroundColor: "{colors.terracotta-tint}"
-    textColor: "{colors.terracotta-wax}"
+  chip-codon:
+    backgroundColor: "{colors.mrna-amber}"
+    textColor: "{colors.text-light}"
     rounded: "{rounded.xs}"
-    padding: "4px 8px"
-  tag-discipline:
-    backgroundColor: "{colors.sage-wash}"
-    textColor: "{colors.lichen-slate}"
+    padding: "2px 6px"
+  chip-amino:
+    backgroundColor: "{colors.amino-coral}"
+    textColor: "{colors.surface-white}"
     rounded: "{rounded.xs}"
-    padding: "4px 8px"
+    padding: "2px 6px"
 ---
 
-# Design System: BioNews Europe
+# Design System: Ribo (BioNews Europe)
 
 ## Overview
 
-**Creative North Star: "The Nordic Herbarium & Specimen Index"**
+**Creative North Star: "The Ribosome Translator"**
 
-BioNews Europe treats European life-science discovery with the quiet authority of a curated botanical collection and the precision of a modern research index. Instead of generic light-gray SaaS cards or clinical hospital minimalism, the system pairs warm archival cotton grounds with deep lichen-slate structural framing, crisp 1px hairline rules, and high-contrast specimen tags that surface abstract deadlines and taxonomic disciplines at a glance.
+Ribo (*"Genetics, translated."*) is built around a single biological metaphor: the ribosome reads genetic code and translates it into working protein. Every visual element in the system—from the split two-subunit wordmark to the wavy mRNA section dividers and coral amino-acid beads—embodies that translation from raw scientific literature into clear, human knowledge for the next generation of biologists.
 
-This guideline governs three connected surfaces as one coherent publication family: the **Web App & Directory** (Astro conference directory, multi-facet filters, Leaflet map, and `/monitor` status dashboard), the **Editorial Blog & Weekly Newsletter** (5-part reading architecture with Top Story, Quick Bites, and Deep Dive), and **Social & Visual Templates** (1080×1350 Instagram cards, carousels, and 9:16 Reels). Across all three, typography and color do real informational work—separating editorial narrative from tabular scientific metadata.
+Replacing the earlier green/botanical palette, Ribo sets itself apart from conventional green-and-blue science branding through a disciplined purple architecture (`lilac`, `violet`, and deep `ink`) paired with `mrna-amber` for code and `amino-coral` for output. This guideline governs the **Web App & Directory** (Astro conference directory, filters, Leaflet map, `/monitor`), the **Editorial Blog & Weekly Newsletter**, and **Social & Visual Templates** (`1080×1350` and `1080×1920`), alongside the authoritative SVG logo family in `docs/brand/logos/`.
 
 **Key Characteristics:**
-- Warm archival cotton ground paired with a committed deep lichen-slate navigation shell
-- Editorial serif headings (`Newsreader`) contrasted against tabular monospace metadata (`IBM Plex Mono`)
-- Flat, unshadowed surfaces structured by crisp 1px solid and dashed hairline dividers
-- Terracotta-wax (`#C84B31`) reserved strictly for urgent abstract cutoffs, critical monitor alerts, and breaking-discovery callouts
-- Scientific nomenclature discipline: italicized binomials (*Escherichia coli*), italicized genes (*TP53*), roman proteins (p53), and tabular-numeral countdowns
+- Clean purple-tinted off-white ground (`#FBFAFF`) and crisp white cards (`#FFFFFF`) with `1px solid #E4E1F5` borders (plus full dark-mode parity on `#14112B` / `#1D1940`)
+- Three-voice typography: `IBM Plex Sans` for headlines and body, `Newsreader Italic` for taglines and editorial quotes, and `IBM Plex Mono` for labels, DOIs, and biological sequences
+- Three signature graphic motifs derived directly from the logo: the wavy amber **mRNA ribbon**, coral **amino-acid beads** (lists in threes, like codons), and **The Cut** two-tone split display heading
+- Strictly flat, unshadowed surfaces—drop shadows, glows, and green brand mash-ups are explicitly prohibited
+- Nine-variant SVG logo system (`docs/brand/logos/`) generated from a single geometry via `docs/brand/build-logos.mjs`
 
 ## Colors
 
-A grounded botanical-archival palette where warm paper neutrals carry the workspace, deep forest-slate anchors navigation, chlorophyll-sage signals active/healthy states, and terracotta-wax marks deadline urgency.
+Purple does the talking: roughly **60%** white or mist (`#FFFFFF` / `#EEEDFE`), **25%** purples (`#7F77DD` / `#534AB7`), **10%** ink (`#26215C`), and **5%** amber and coral (`#EF9F27` / `#D85A30`).
 
 ### Primary
-- **Lichen Slate** (`lichen-slate`): Primary structural ink, sticky top navigation bar background, primary action buttons, and active map pins.
-- **Chlorophyll Sage** (`chlorophyll-sage`): Active navigation tabs, verified monitor health indicators, open early-bird statuses, and primary interactive focus states.
-- **Seafoam Tint** (`seafoam-tint`): Muted accent reserved for subtle borders and secondary labels inside dark `lichen-slate` shells.
+- **Lilac** (`lilac`): Large subunit color, display accents, and `The Cut` upper half. (`3.8:1` on white—use for large headings `24px+` and graphics only.)
+- **Violet** (`violet`): Small subunit color, interactive links, headings, `The Cut` lower half, and primary buttons with white text (`6.9:1` on white).
+- **Ink** (`ink`): Deep indigo-purple for high-contrast body headings, dark-mode surfaces, and reversed logo panels (`14.4:1` on white).
 
 ### Secondary
-- **Terracotta Wax** (`terracotta-wax`): Urgent abstract deadline stamps (≤14 days), closing countdowns, degraded/error monitor states, and breaking-discovery social headers.
-- **Terracotta Tint** (`terracotta-tint`): Soft warm wash behind urgent deadline stamps and alert callout boxes.
+- **mRNA Amber** (`mrna-amber`): Genetic code, wavy section dividers, key-term underlines, progress bars, and codon highlights. (`2.2:1` on white—decoration and tinted highlights only on light surfaces; `6.6:1+` on `ink` in dark mode.)
+- **Amino Coral** (`amino-coral`): Protein output, amino-acid bullet beads, calls to action, and urgent deadline indicators. (`3.9:1` on white—large text, icons, and beads only; never small body copy.)
 
 ### Tertiary
-- **Cobalt Citation** (`cobalt-citation`): Hyperlinked DOIs, primary literature citations, and external conference registration links.
+- **Haze** (`haze`) & **Coral Light** (`coral-light`): Dark-mode equivalents for `lilac` and `amino-coral` on `ink` / `surface-dark` (`6.6:1+` contrast).
+- **Dont Red** (`dont-red`): Misuse indicators and critical error states (`#B4232C` on light, `#F28B8B` on dark).
 
 ### Neutral
-- **Archival Cotton** (`archival-cotton`): Primary page canvas for the web directory, blog articles, and social card backgrounds.
-- **Herbarium Cream** (`herbarium-cream`): Recessed surface for KPI metric tiles, Deep Dive analogy callouts, and secondary containers.
-- **Specimen White** (`specimen-white`): Elevated card ground for conference entries, filter bars, and form inputs.
-- **Hairline Stone** (`hairline-stone`): Crisp 1px structural borders, table rules, and dashed specimen card footers.
-- **Moss Muted** (`moss-muted`): Secondary metadata, city/date captions, and inactive navigation labels.
-- **Sage Wash** (`sage-wash`): Background tint for discipline taxonomy chips and verified status pills.
+- **Page Light** (`page-light`): Primary light-mode background (`#FBFAFF`).
+- **Surface White** (`surface-white`): Card, input, and specimen surface (`#FFFFFF`).
+- **Mist** (`mist`): Lavender-tinted secondary surface for callouts and badge backgrounds (`#EEEDFE`).
+- **Text Light / Muted Light / Line Light**: Deep indigo body ink (`#1C1838`), secondary metadata (`#5E5A78`), and `1px` borders (`#E4E1F5`).
+- **Dark Mode Neutrals**: `page-dark` (`#14112B`), `surface-dark` (`#1D1940`), `text-dark` (`#F1EFFC`), `muted-dark` (`#B3AED6`), `line-dark` (`#332E5E`).
 
 ### Named Rules
-**The Specimen Stamp Rule.** Terracotta-wax (`#C84B31`) is reserved exclusively for time-critical abstract deadlines, degraded monitor alerts, and breaking-discovery flags. Never use it for decorative icons or neutral buttons—its rarity makes urgency unmistakable.
+**The 60/25/10/5 Proportion Rule.** Keep 60% of every layout in white or mist, 25% in lilac/violet, 10% in deep ink, and 5% in mRNA amber and amino coral. Never let amber or coral dominate a page.
 
-**The Archival Ground Rule.** Never place pure `#000000` text on `#FFFFFF` across full pages. Anchor the reading and directory canvas in `archival-cotton` (`#F7F5EF`) with `lichen-slate` (`#1A2421`) ink to eliminate clinical glare during long research sessions.
+**The Contrast & No-Green Rule.** Never use `mrna-amber` for text on white (`2.2:1`), and never use `amino-coral` for small body text (`3.9:1`). Never recolor the logo or primary UI in green—science branding defaults to green/blue, and Ribo owns purple.
 
 ## Typography
 
-**Display Font:** `Newsreader` (fallback: `Georgia, serif`)
-**Body Font:** `IBM Plex Sans` (fallback: `ui-sans-serif, system-ui, sans-serif`)
-**Label/Mono Font:** `IBM Plex Mono` (fallback: `ui-monospace, SFMono-Regular, monospace`)
+**Display & Body Font:** `IBM Plex Sans` (fallback: `system-ui, sans-serif`)
+**Editorial Voice Font:** `Newsreader Italic` (fallback: `Georgia, serif`)
+**Label & Sequence Font:** `IBM Plex Mono` (fallback: `ui-monospace, monospace`)
 
-**Character:** Scholarly warmth meets laboratory precision. `Newsreader` brings the authority of a European scientific monograph to conference titles and Deep Dive essays, while `IBM Plex Sans` and `IBM Plex Mono` keep filters, dates, coordinates, and counts razor-sharp.
+**Character:** Clear, modern, and unpretentious—like a lab partner who aced genetics. `IBM Plex Sans` anchors all UI and body reading, `Newsreader Italic` adds editorial warmth to taglines and quotes, and `IBM Plex Mono` frames DOIs, preprints, and codon sequences.
 
 ### Hierarchy
-- **Display** (600 weight, `2.375rem` / 38px, `1.08` line-height, `-0.015em` tracking): Page hero titles on the directory, lead blog headlines, and Instagram cover headlines.
-- **Headline** (600 weight, `1.5rem` / 24px, `1.2` line-height): Section headers, Top Story titles, and newsletter Deep Dive headings.
-- **Title** (600 weight, `1.25rem` / 20px, `1.25` line-height): Individual conference card titles and Quick Bite item headers.
-- **Body** (400 weight, `0.9375rem` / 15px web · `1rem` / 16px editorial, `1.55` line-height): Conference descriptions, newsletter prose (62–72ch max measure), and study-tip steps.
-- **Label** (500 weight, `0.6875rem` / 11px, `1.2` line-height, `+0.08em` tracking, uppercase): Discipline tags, deadline stamps, KPI labels, and coordinate metadata. Always enable `font-variant-numeric: tabular-nums` on counts and dates.
+- **Display** (600 weight, `2.5rem` / 40px, `1.1` line-height, `-0.02em` tracking): Hero headlines and large editorial titles.
+- **Headline** (600 weight, `1.875rem` / 30px, `1.2` line-height, `-0.01em` tracking): Major section headings (32px+ eligible for `The Cut` split treatment, max one per page).
+- **Title** (600 weight, `1.125rem` / 18px, `1.2` line-height): Card titles, event names, and subsection headings.
+- **Editorial** (400 italic weight, `1.75rem`–`2.125rem`, `1.2`–`1.3` line-height): Brand tagline (*"Genetics, translated."*), pull quotes, and editorial commentary in `Newsreader Italic`.
+- **Body** (400 weight, `1rem` / 16px, `1.65` line-height, `64ch` max measure): Long-form explainers, newsletter prose, and event descriptions.
+- **Label** (500 weight, `0.75rem` / 12px, `1.2` line-height, `+0.08em` tracking, uppercase): Section kickers, DOI strings, preprint tags, and tabular counts in `IBM Plex Mono`.
 
 ### Named Rules
-**The Taxonomic Precision Rule.** Italicize all binomial species names (*Felis catus*, *Escherichia coli*) and gene symbols (*TP53*, *cas9*) in `Newsreader` or `IBM Plex Sans` italic; keep protein names (p53, Cas9) roman. Set all deadline countdowns, KPI totals, and geographic coordinates in `IBM Plex Mono` with tabular numerals.
+**The Wordmark Isolation Rule.** The `ribo` wordmark is custom lettering and is **never** typed out in any font. Always render from `docs/brand/logos/*.svg` with a minimum clear space of half the x-height (height of the `"o"`) on every side.
 
 ## Layout
 
-- **Web App & Directory:** Max-width `1280px` centered container with `40px` desktop horizontal padding (`16px` mobile). Top `64px` sticky `lichen-slate` header → archival hero with right-aligned 4-column monospace KPI strip → 5-column filter bar (`2fr 1fr 1fr 1fr auto`) → split-pane workspace (`1.1fr` scrollable specimen card list on the left, `0.9fr` sticky Leaflet map on the right; stacks single-column below `1024px`).
-- **Editorial Blog & Weekly Newsletter:** Single-column reading measure capped at `68ch` (`~680px`) on `archival-cotton` (`#F7F5EF`), structured into the 5-part editorial rhythm (Header & Metadata → Top Story → Quick Bites → Deep Dive with `herbarium-cream` *Analogia Prática* box → Upcoming Events & Opportunities). Email clients use a `600px` max-width table-safe container with minimum `15px` body copy.
-- **Social & Visual Templates:** `1080×1350px` (4:5 portrait) for feed cards and 5–7 slide carousels, and `1080×1920px` (9:16) for Reels/Stories. Maintain a `72px` safe margin around all edges, placing the `IBM Plex Mono` category stamp at the top-left and source/DOI attribution in a `lichen-slate` footer bar.
+- **Web App & Directory:** Max-width `1040px`–`1280px` centered container with `24px`–`40px` horizontal padding and generous vertical rhythm (`72px` major section spacing). Navigation uses `ribo-logo-compact.svg` (min `80px` wide) or `ribo-symbol.svg` (`32px` min), paired with clean filter bars and split-pane directory/map views.
+- **Editorial Blog & Weekly Newsletter:** `64ch` max reading measure on `#FBFAFF` (`#FFFFFF` cards) with wavy amber **mRNA ribbon** SVG dividers (`2.5px` stroke) between major sections and 3-item **amino-acid bead** lists.
+- **Social & Visual Templates (`1080×1350` & `1080×1920`):** Use `#26215C` reversed ink panels (`ribo-logo-reversed.svg` or `ribo-logo-on-dark.svg`) or `#FBFAFF` / `#EEEDFE` light canvases, keeping half-x-height clear space around the mark and `The Cut` treatment on lead cover headlines.
 
 ## Elevation & Depth
 
-This system is **flat by default**. Depth is communicated through surface value shifts (`archival-cotton` → `herbarium-cream` → `specimen-white`) and 1px hairline borders (`#D6D1C4`), never ambient drop shadows.
+Surfaces are **flat by default** (`1px solid #E4E1F5` in light mode, `1px solid #332E5E` in dark mode). Hierarchy comes from tonal stepping (`#FBFAFF` page → `#FFFFFF` card → `#EEEDFE` mist) and `3px` top accent bars on story columns (`lilac`, `amber`, `coral`).
 
 ### Named Rules
-**The Flat-By-Default Rule.** Cards, filter bars, and KPI tiles have zero `box-shadow` at rest. Interactive focus and hover states respond with border color shifts (`hairline-stone` → `chlorophyll-sage`) or crisp `2px` focus rings—never fuzzy elevation lifts.
+**The Zero-Shadow Rule.** Never apply drop shadows, outer glows, or blur effects to cards or logos. Depth is strictly tonal and border-driven.
 
 ## Shapes
 
-Architectural, crisp geometry with minimal corner softening (`2px`–`4px` radius). Containers feel like physical index cards and mounted herbarium sheets rather than pillowy SaaS bubbles.
+Approachable, modern scientific geometry: smooth rounded containers paired with circular amino-acid beads and wavy mRNA paths.
 
-- **Cards & Containers:** `2px` radius (`rounded-xs`), `1px solid #D6D1C4` outer border, and `1px dashed #D6D1C4` internal divider above the metadata footer.
-- **Inputs & Buttons:** `2px` radius with `1px solid #D6D1C4` strokes.
-- **Specimen Tags & Stamps:** `2px` radius rectangular stamps with `1px` inset borders—never full-pill (`9999px`) badges, preserving the museum-label silhouette.
+- **Cards & Panels:** `16px` radius (`rounded-lg`) with `1px solid` borders.
+- **Swatches & Tiles:** `14px` radius (`rounded-md`).
+- **Buttons, Inputs & Ratio Bars:** `8px` radius (`rounded-sm`).
+- **Inline Sequence Chips (`.codon`, `.aa`):** `4px` radius (`rounded-xs`) with subtle tinted fills (`amber` at 24% / `coral` at 18%).
+- **Amino-Acid Beads & Loaders:** `9999px` full circles (`10px`–`12px` diameter) in `amino-coral` (`#D85A30` / `#F0997B` on dark).
 
 ## Components
 
-Components are tactile, crisp, and built around scannable metadata.
-
 ### Buttons
-- **Shape:** Crisp rectangular (`2px` radius).
-- **Primary:** `lichen-slate` (`#1A2421`) background, `archival-cotton` (`#F7F5EF`) text, `10px 18px` padding, `IBM Plex Sans` 500 weight.
-- **Hover / Focus:** Transitions to `chlorophyll-sage` (`#2D6A4F`) with a `2px` solid `#2D6A4F` focus-visible ring (`2px` offset).
-- **Secondary / Ghost:** `specimen-white` (`#FFFFFF`) background with `1px solid #D6D1C4` border and `lichen-slate` text; hovers to `herbarium-cream` (`#EFECE3`).
+- **Shape:** `8px` radius.
+- **Primary:** `violet` (`#534AB7`) fill, `#FFFFFF` text, `10px 18px` padding, `IBM Plex Sans` 500/600 weight.
+- **Hover / Focus:** Transitions to `ink` (`#26215C`) with a `2px` `lilac` focus-visible ring (`2px` offset).
+- **Secondary:** `surface-white` (`#FFFFFF`) fill, `1px solid #E4E1F5` border, `ink` text; hovers to `mist` (`#EEEDFE`).
 
-### Chips (Specimen Tags & Stamps)
-- **Discipline Tag:** `sage-wash` (`#E6F0EB`) fill, `lichen-slate` text, `1px solid #B7D4C5` border, `IBM Plex Mono` `11px` uppercase.
-- **Urgent Deadline Stamp:** `terracotta-tint` (`#FCEAE6`) fill, `terracotta-wax` (`#C84B31`) text, `1px solid #E5A99C` border, `IBM Plex Mono` `11px` uppercase.
+### Logo Lockups (`docs/brand/logos/`)
+- **Primary / On-Dark:** `ribo-logo-primary.svg` (min `120px`), `ribo-logo-on-dark.svg` on `#26215C` ink.
+- **Compact:** `ribo-logo-compact.svg` (no amino acids; navbars & footers, min `80px`).
+- **Mono / Reversed:** `ribo-logo-mono-ink.svg` (print/stamps), `ribo-logo-mono-white.svg` (over photos/video), `ribo-logo-reversed.svg` (ink panel).
+- **Symbol / App Icon / Favicon:** `ribo-symbol.svg` (min `32px`), `ribo-app-icon.svg`, `ribo-favicon.svg` (`16px`).
+
+### Signature Graphic Elements
+- **mRNA Ribbon Divider:** Full-width `14px`-tall wavy SVG path in `#EF9F27` (`2.5px` stroke) separating major sections.
+- **Amino-Acid Bead List & Loader:** Unordered lists using `10px` `#D85A30` circular beads (grouped in threes); 4-dot staggered bounce loader (`@keyframes pop`, disabled under `prefers-reduced-motion`).
+- **The Cut Heading:** Dual-clipped two-tone display title (`lilac` top 52%, `violet` bottom 40% with horizontal gap) at `32px+`, maximum once per page.
+- **Codon / Amino Chips:** Inline `IBM Plex Mono` sequence tags (`4px` radius) tinted with amber (`24%`) or coral (`18%`).
 
 ### Cards / Containers
-- **Corner Style:** `2px` radius.
-- **Background:** `specimen-white` (`#FFFFFF`) on `archival-cotton` (`#F7F5EF`) ground.
-- **Border:** `1px solid #D6D1C4` (`chlorophyll-sage` on hover/selection).
-- **Internal Padding:** `16px 18px` with a `1px dashed #D6D1C4` separator above the footer row.
+- **Corner Style:** `16px` radius.
+- **Background:** `surface-white` (`#FFFFFF`) on `page-light` (`#FBFAFF`), or `surface-dark` (`#1D1940`) on `page-dark` (`#14112B`).
+- **Border:** `1px solid #E4E1F5` (light) / `1px solid #332E5E` (dark).
 
-### Inputs / Fields
-- **Style:** `specimen-white` or `#FAF8F3` fill, `1px solid #D6D1C4` border, `2px` radius, `8px 12px` padding.
-- **Focus:** Border shifts to `chlorophyll-sage` (`#2D6A4F`) with a `2px` outer ring in `rgba(45, 106, 79, 0.2)`.
-
-### Navigation
-- **Style:** Full-width `64px` sticky `lichen-slate` (`#1A2421`) top bar with `2px solid #2D6A4F` bottom rule.
-- **Active State:** `chlorophyll-sage` (`#2D6A4F`) fill with `1px solid #95D5B2` border and `archival-cotton` text.
-- **Inactive State:** `#CBD5E1` text hovering to `#FFFFFF`.
-
-### Signature Component: Specimen Event Card
-- **Structure:** Top metadata row (left: uppercase discipline tag; right: urgent deadline stamp or open status) → `Newsreader` 20px conference title → `1px dashed #D6D1C4` rule → `IBM Plex Mono` 12px footer showing `City, Country · Dates` on the left and `Source · Verification Timestamp` on the right.
-- **Editorial & Social Counterpart:** The same top-tag / serif-title / dashed-source-footer anatomy translates directly to `1080×1350` Instagram Discovery cards and Newsletter Top Story blocks.
+### Voice & Editorial Copy
+- **Persona:** *"A friend who aced genetics"* — curious, warm, precise, zero gatekeeping.
+- **Rigour:** Lead with why it matters, cite exact numbers (*"In mice, 7 of 10 treated animals"*), and explicitly flag preprints (*"Preprint, not yet peer reviewed"*).
+- **Naming:** `Ribo` (capital R) in prose, `ribo` (lowercase) in logo; never `RIBO`, `Ribo's site`, or `The Ribo`.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use `IBM Plex Mono` with `tabular-nums` for all event counts, deadline countdowns, and geographic coordinates.
-- **Do** reserve `terracotta-wax` (`#C84B31`) strictly for closing abstract deadlines, critical monitor failures, and breaking-news headers.
-- **Do** preserve the `1px dashed #D6D1C4` metadata footer separator on event cards, Deep Dive boxes, and social templates.
-- **Do** maintain WCAG AA contrast (≥4.5:1) across all text on `archival-cotton`, `herbarium-cream`, and `lichen-slate`.
+- **Do** generate logo variants only by editing `docs/brand/build-logos.mjs` and running `node docs/brand/build-logos.mjs`.
+- **Do** maintain half-x-height clear space around every logo placement and respect minimum widths (`120px` primary, `80px` compact, `32px` symbol).
+- **Do** use `ribo-logo-mono-white.svg` over photography, video, or busy backgrounds.
+- **Do** pair `IBM Plex Mono` (`tabular-nums`) with explicit `PREPRINT` flags and primary DOIs.
 
 ### Don't:
-- **Don't** use generic `9999px` pill badges or heavy `box-shadow` drop shadows on cards.
-- **Don't** place pure `#000000` ink on `#FFFFFF` backgrounds for full-page reading or directory layouts.
-- **Don't** mix decorative illustrations or unverified claims into the directory or editorial templates without primary DOI/source attribution.
+- **Don't** swap the two subunits (the lighter `lilac` large subunit always sits on top), remove the cut, or move the mRNA ribbon outside the cut.
+- **Don't** recolor the brand in green or create brand mash-ups—stay strictly within the Ribo purple/amber/coral palette.
+- **Don't** stretch, squash, rotate, or add drop shadows/glows to the logo or UI cards.
+- **Don't** use `mrna-amber` (`2.2:1`) or `amino-coral` (`3.9:1`) for small body text on white backgrounds.

@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = 'BioNews Europe — European Biology Events, Conferences & Congresses',
-  description = 'Live directory and automated monitor of biology-related conferences, congresses, symposia, and workshops across Europe.',
+  title = 'Ribo Europe — Biology Conferences, Symposia & Deadlines',
+  description = 'Genetics, translated. Live directory and automated monitor of biology-related conferences, congresses, symposia, and workshops across Europe.',
   activeNav = 'directory',
 } = Astro.props;
 ---
@@ -21,29 +21,31 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="icon" href="/logos/ribo-favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="alternate" type="application/rss+xml" title="BioNews Europe RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Ribo Europe RSS" href="/rss.xml" />
   </head>
-  <body class="min-h-screen flex flex-col bg-[#F7F5EF] text-[#1A2421]">
-    <header class="sticky top-0 z-30 border-b-2 border-[#2D6A4F] bg-[#1A2421] text-[#F7F5EF]">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-        <a href="/" class="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-[#95D5B2] focus-visible:outline-offset-2">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-[2px] bg-[#2D6A4F] border border-[#95D5B2] text-[#F7F5EF] font-mono-tabular text-sm font-medium tracking-tight group-hover:bg-[#367E5E] transition-colors">
-            BN
+  <body class="min-h-screen flex flex-col bg-[#FBFAFF] text-[#1C1838]">
+    <header class="sticky top-0 z-30 border-b border-[#E4E1F5] bg-[#FFFFFF]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a
+          href="/"
+          class="flex items-center gap-3 py-1.5 px-1 rounded-lg focus-visible:outline-2 focus-visible:outline-[#7F77DD] focus-visible:outline-offset-2"
+          aria-label="Ribo Europe Home"
+        >
+          <img
+            src="/logos/ribo-logo-compact.svg"
+            alt="ribo"
+            class="h-7 w-auto min-w-[80px]"
+          />
+          <span class="hidden sm:inline-block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#5E5A78] border-l border-[#E4E1F5] pl-3">
+            Europe Events
           </span>
-          <div>
-            <span class="block font-display text-lg font-semibold tracking-tight text-[#F7F5EF] leading-none">
-              BioNews Europe
-            </span>
-            <span class="block font-mono-tabular text-[10px] font-medium uppercase tracking-[0.12em] text-[#95D5B2] mt-1">
-              Life Sciences Monitor
-            </span>
-          </div>
         </a>
 
         <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2">
@@ -51,10 +53,10 @@ const {
             href="/"
             aria-current={activeNav === 'directory' ? 'page' : undefined}
             class:list={[
-              'px-3 py-1.5 rounded-[2px] text-[13px] font-medium border transition-colors',
+              'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
               activeNav === 'directory'
-                ? 'bg-[#2D6A4F] text-[#F7F5EF] border-[#95D5B2]'
-                : 'text-[#CBD5E1] border-transparent hover:text-[#FFFFFF] hover:border-[#3B4F49]',
+                ? 'bg-[#EEEDFE] text-[#26215C]'
+                : 'text-[#5E5A78] hover:text-[#26215C] hover:bg-[#FBFAFF]',
             ]}
           >
             Directory &amp; Map
@@ -63,24 +65,24 @@ const {
             href="/monitor"
             aria-current={activeNav === 'monitor' ? 'page' : undefined}
             class:list={[
-              'px-3 py-1.5 rounded-[2px] text-[13px] font-medium border transition-colors',
+              'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
               activeNav === 'monitor'
-                ? 'bg-[#2D6A4F] text-[#F7F5EF] border-[#95D5B2]'
-                : 'text-[#CBD5E1] border-transparent hover:text-[#FFFFFF] hover:border-[#3B4F49]',
+                ? 'bg-[#EEEDFE] text-[#26215C]'
+                : 'text-[#5E5A78] hover:text-[#26215C] hover:bg-[#FBFAFF]',
             ]}
           >
             Monitor Status
           </a>
           <a
             href="/api/events.ics"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-[13px] font-medium text-[#CBD5E1] border border-transparent hover:text-[#FFFFFF] hover:border-[#3B4F49] transition-colors"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#5E5A78] hover:text-[#26215C] hover:bg-[#FBFAFF] transition-colors"
             title="Subscribe to iCalendar feed"
           >
             iCal
           </a>
           <a
             href="/rss.xml"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-[13px] font-medium text-[#CBD5E1] border border-transparent hover:text-[#FFFFFF] hover:border-[#3B4F49] transition-colors"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#5E5A78] hover:text-[#26215C] hover:bg-[#FBFAFF] transition-colors"
             title="RSS Feed"
           >
             RSS
@@ -93,16 +95,17 @@ const {
       <slot />
     </main>
 
-    <footer class="border-t border-[#D6D1C4] bg-[#EFECE3] mt-16">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#52605B]">
-        <p>
-          <strong class="font-display font-semibold text-[#1A2421]">BioNews Europe</strong> — Tracking European biology conferences, congresses, and workshops.
-        </p>
+    <footer class="border-t border-[#E4E1F5] bg-[#FFFFFF] mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#5E5A78]">
+        <div class="flex items-center gap-3">
+          <img src="/logos/ribo-logo-compact.svg" alt="ribo" class="h-6 w-auto min-w-[80px]" />
+          <span class="font-editorial text-base text-[#26215C]">Genetics, translated.</span>
+        </div>
         <div class="flex items-center gap-5 font-mono-tabular text-xs uppercase tracking-wider">
-          <a href="/api/events" class="hover:text-[#1A2421] underline">JSON API</a>
-          <a href="/api/events.ics" class="hover:text-[#1A2421] underline">iCal Feed</a>
-          <a href="/rss.xml" class="hover:text-[#1A2421] underline">RSS Feed</a>
-          <a href="/monitor" class="hover:text-[#1A2421] underline">Sources</a>
+          <a href="/api/events" class="text-[#534AB7] hover:text-[#26215C] underline">JSON API</a>
+          <a href="/api/events.ics" class="text-[#534AB7] hover:text-[#26215C] underline">iCal Feed</a>
+          <a href="/rss.xml" class="text-[#534AB7] hover:text-[#26215C] underline">RSS Feed</a>
+          <a href="/monitor" class="text-[#534AB7] hover:text-[#26215C] underline">Sources</a>
         </div>
       </div>
     </footer>

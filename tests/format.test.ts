@@ -29,21 +29,21 @@ describe('getDeadlineStatus', () => {
     assert.equal(res.tone, 'muted');
   });
 
-  it('returns sage for far-future deadlines', () => {
+  it('returns violet for far-future deadlines', () => {
     const res = getDeadlineStatus('2099-12-31');
     assert.equal(res.isOpen, true);
-    assert.equal(res.tone, 'sage');
+    assert.equal(res.tone, 'violet');
   });
 });
 
 describe('getDisciplineBadgeClass', () => {
   it('returns documented style for known disciplines', () => {
     const cls = getDisciplineBadgeClass('Molecular Biology');
-    assert.match(cls, /#E6F0EB/);
+    assert.match(cls, /#EEEDFE/);
   });
 
   it('falls back cleanly for unknown disciplines', () => {
     const cls = getDisciplineBadgeClass('Astrobiology');
-    assert.match(cls, /#EFECE3/);
+    assert.match(cls, /#EEEDFE/);
   });
 });
