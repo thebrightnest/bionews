@@ -183,6 +183,77 @@ const files = {
 
 for (const [name, content] of Object.entries(files)) writeFileSync(join(OUT, name), content);
 
+// Mascot: the logo's ribosome as a character. Large subunit (lilac) on top, small subunit
+// (violet) below, mRNA (amber) running between them, amino-acid chain (coral) coming out.
+const MASCOT_OUT = join(OUT, '..', 'mascot');
+mkdirSync(MASCOT_OUT, { recursive: true });
+
+const ink = (d, w = 3) =>
+  `<path d="${d}" fill="none" stroke="${c.ink}" stroke-width="${w}" stroke-linecap="round"/>`;
+const bead = (x, y, r = 5.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c.coral}"/>`;
+const beads = (pts, r) => pts.map(([x, y]) => bead(x, y, r)).join('');
+const mascotBody =
+  `<path d="${wave(10, 151.5, 9, 20, 5)}" fill="none" stroke="${c.amber}" stroke-width="4" stroke-linecap="round"/>` +
+  `<ellipse cx="100" cy="112" rx="46" ry="36" fill="${c.lilac}"/>` +
+  `<ellipse cx="100" cy="172" rx="36" ry="17" fill="${c.violet}"/>`;
+const eyes = (dx, dy) =>
+  `<circle cx="84" cy="106" r="8" fill="#FFFFFF"/><circle cx="116" cy="106" r="8" fill="#FFFFFF"/>` +
+  `<circle cx="${84 + dx}" cy="${106 + dy}" r="4" fill="${c.ink}"/><circle cx="${116 + dx}" cy="${106 + dy}" r="4" fill="${c.ink}"/>`;
+
+const miniRibosome = (x, chain) =>
+  `<ellipse cx="${x}" cy="105" rx="19" ry="15" fill="${c.lilac}"/>` +
+  `<ellipse cx="${x}" cy="132" rx="15" ry="7" fill="${c.violet}"/>` +
+  `<circle cx="${x - 7}" cy="102" r="3.5" fill="#FFFFFF"/><circle cx="${x + 7}" cy="102" r="3.5" fill="#FFFFFF"/>` +
+  `<circle cx="${x - 7}" cy="103" r="1.8" fill="${c.ink}"/><circle cx="${x + 7}" cy="103" r="1.8" fill="${c.ink}"/>` +
+  beads(chain, 4);
+
+const bubble = Array.from({ length: 10 }, (_, k) => {
+  const a = (k * Math.PI) / 5;
+  return [+(152 + 20 * Math.cos(a)).toFixed(1), +(46 + 20 * Math.sin(a)).toFixed(1)];
+});
+
+const mascots = {
+  'ribo-mascot-reading.svg': [
+    'Ribo reading',
+    mascotBody + eyes(0, 3) + ink('M90 124q10 8 20 0') +
+      beads([[108, 72], [118, 62], [131, 56], [145, 54]]),
+  ],
+  'ribo-mascot-discovery.svg': [
+    'Ribo excited by a discovery',
+    mascotBody + eyes(0, -3) + `<path d="M88 121q12 16 24 0Z" fill="${c.ink}"/>` +
+      beads([[108, 70], [121, 60], [129, 46], [121, 33], [108, 30], [101, 17]]),
+  ],
+  'ribo-mascot-mythbusting.svg': [
+    'Ribo puzzled by a tangled claim',
+    mascotBody + eyes(-3, 0) + ink('M74 92l14 -5') + ink('M88 126q4 -4 8 0t8 0t8 0') +
+      `<path d="M108 72c26 -30 -22 -40 -12 -16c8 18 32 -8 14 -26" fill="none" stroke="${c.coral}" stroke-width="2.5" stroke-linecap="round"/>` +
+      beads([[108, 72], [96, 56], [121, 50], [110, 30]]) +
+      `<text x="146" y="72" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="${c.ink}">?</text>`,
+  ],
+  'ribo-mascot-polysome.svg': [
+    'Three Ribo mascots reading the same mRNA',
+    `<path d="${wave(10, 122.5, 9, 20, 4)}" fill="none" stroke="${c.amber}" stroke-width="3" stroke-linecap="round"/>` +
+      miniRibosome(50, [[54, 84]]) +
+      miniRibosome(100, [[104, 84], [111, 76]]) +
+      miniRibosome(150, [[154, 84], [161, 76], [170, 71]]),
+  ],
+  'ribo-mascot-explaining.svg': [
+    'Ribo explaining, with its amino-acid chain forming a speech bubble',
+    mascotBody + ink('M76 108q8 -8 16 0') + ink('M108 108q8 -8 16 0') + ink('M88 122q12 12 24 0') +
+      beads(bubble, 4.5) + bead(134, 68, 4) + bead(124, 76, 3.5),
+  ],
+};
+
+for (const [name, [title, body]] of Object.entries(mascots)) {
+  let out = svg(200, 200, title, body);
+  // The polysome is three small ribosomes: crop it so it displays at the same scale as the others.
+  if (name === 'ribo-mascot-polysome.svg') {
+    out = out.replace('viewBox="0 0 200 200" width="200" height="200"', 'viewBox="20 60 160 85" width="200" height="106"');
+  }
+  writeFileSync(join(MASCOT_OUT, name), out);
+}
+console.log(`Wrote ${Object.keys(mascots).length} mascot files to ${MASCOT_OUT}`);
+
 // Contrast of palette colours against white and ink, for the brandbook.
 const lum = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);

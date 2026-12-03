@@ -19,50 +19,87 @@
     :root { --page: #14112B; --surface: #1D1940; --text: #F1EFFC; --muted: #B3AED6; --line: #332E5E; --dont: #F28B8B; }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--page); color: var(--text); font: 400 16px/1.65 'IBM Plex Sans', system-ui, sans-serif; }
   main { max-width: 1040px; margin: 0 auto; padding: 0 24px 96px; }
   h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; margin: 0; }
   h2 { font-size: 30px; margin-bottom: 8px; }
   h3 { font-size: 18px; margin-bottom: 6px; }
+  h3.sub { font-size: 16px; font-weight: 600; margin: 40px 0 6px; }
   p { margin: 0 0 12px; max-width: 64ch; }
   .label { font: 500 12px/1.2 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .lede { font-size: 19px; color: var(--muted); }
-  section { padding: 72px 0 0; }
+  section { padding: 72px 0 0; scroll-margin-top: 24px; }
   section > .label { display: block; margin-bottom: 10px; }
+  .note { font-size: 15px; color: var(--muted); margin-top: 16px; }
+  p a { color: var(--violet); text-underline-offset: 3px; }
+  @media (prefers-color-scheme: dark) { p a { color: var(--haze); } }
+
+  header.cover { padding: 72px 0 0; }
+  header.cover img { width: min(560px, 100%); height: auto; display: block; margin: 40px 0 28px; }
+  header.cover .tagline { font: italic 400 34px/1.2 'Newsreader', Georgia, serif; margin: 0 0 12px; }
+
+  .toc { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 48px; padding: 24px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .toc ol { list-style: none; padding: 0; margin: 10px 0 0; }
+  .toc li { margin: 6px 0; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--violet); }
+  .toc a span { font: 500 12px 'IBM Plex Mono', monospace; color: var(--muted); margin-right: 10px; }
+  @media (prefers-color-scheme: dark) { .toc a:hover { color: var(--haze); } }
+
+  .part { padding-top: 112px; }
+  .part .label { display: block; margin-bottom: 10px; }
+  .part h2 { font-size: 44px; letter-spacing: -0.02em; }
+  .part p { color: var(--muted); font-size: 18px; }
+  .ribbon-rule { display: block; width: 100%; height: 14px; margin-top: 28px; }
+
+  .statement { font: italic 400 32px/1.3 'Newsreader', Georgia, serif; max-width: 30ch; margin: 16px 0 16px; }
   .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 28px; }
+  .tiles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 20px; }
+  .tiles div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .tiles div p { font-size: 14px; color: var(--muted); margin: 0; }
+  .story { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 24px; }
+  .story div { border-top: 3px solid var(--lilac); padding-top: 12px; }
+  .story div:nth-child(2) { border-color: var(--amber); } .story div:nth-child(3) { border-color: var(--coral); }
+  .story p { font-size: 15px; color: var(--muted); }
+
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
   .card .stage { display: flex; align-items: center; justify-content: center; min-height: 180px; padding: 28px; }
   .card .stage img { max-width: 100%; height: auto; }
   .card .meta { padding: 14px 18px 18px; border-top: 1px solid var(--line); }
   .card .meta p { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
   .card .meta a { font: 500 12px 'IBM Plex Mono', monospace; color: var(--violet); }
+  .persona .meta { border-top: 0; }
+  .persona .who { font: 500 12px 'IBM Plex Mono', monospace; color: var(--muted); }
   .on-white { background: #FFFFFF; color: var(--ink); } .on-mist { background: var(--mist); color: var(--ink); }
-  .anatomy, .clear img { color: var(--ink); } .on-ink { background: var(--ink); }
-  .on-photo { background: linear-gradient(135deg, #3B6E5A, #A98A54); }
-  .ribbon-rule { display: block; width: 100%; height: 14px; margin: 72px 0 0; }
-  header.cover { padding: 72px 0 24px; }
-  header.cover img { width: min(560px, 100%); height: auto; display: block; margin: 40px 0 28px; }
-  header.cover .tagline { font: italic 400 34px/1.2 'Newsreader', Georgia, serif; margin: 0 0 12px; }
-  .story { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 28px; }
-  .story div { border-top: 3px solid var(--lilac); padding-top: 12px; }
-  .story div:nth-child(2) { border-color: var(--amber); } .story div:nth-child(3) { border-color: var(--coral); }
-  .story p { font-size: 15px; color: var(--muted); }
-  .anatomy { background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; padding: 32px; margin-top: 28px; }
+  .on-ink { background: var(--ink); } .on-photo { background: linear-gradient(135deg, #3B6E5A, #A98A54); }
+
+  .anatomy { background: #FFFFFF; color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 32px; margin-top: 28px; }
   .anatomy svg { width: 100%; height: auto; display: block; }
   .clear { display: inline-block; padding: 24px; outline: 2px dashed var(--lilac); outline-offset: -2px; background: repeating-linear-gradient(45deg, transparent 0 8px, color-mix(in srgb, var(--lilac) 12%, transparent) 8px 10px); border-radius: 4px; }
-  .clear img { display: block; width: 360px; max-width: 100%; height: auto; background: #FFFFFF; }
+  .clear img { display: block; width: 360px; max-width: 100%; height: auto; background: #FFFFFF; color: var(--ink); }
   .sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px; margin-top: 24px; }
   .sizes figure { margin: 0; } .sizes figcaption { font: 500 12px 'IBM Plex Mono', monospace; color: var(--muted); margin-top: 8px; }
+
+  .dont .meta h3 { color: var(--dont); }
+  .dont .meta h3::before { content: '✕ '; }
+  .stretch img { transform: scaleX(1.45); } .rotate img { transform: rotate(-12deg); }
+  .shadow img { filter: drop-shadow(6px 8px 0 rgba(38, 33, 92, 0.45)) blur(0.4px); }
+  .busy { background: repeating-linear-gradient(90deg, #EF9F27 0 18px, #D85A30 18px 36px, #7F77DD 36px 54px); }
+
   .swatches { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 28px; }
   .swatch { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
   .swatch .chip { height: 96px; }
   .swatch .info { padding: 10px 12px 12px; font-size: 13px; }
   .swatch .info strong { display: block; font-weight: 600; font-size: 14px; }
   .swatch .info code { font: 500 12px 'IBM Plex Mono', monospace; color: var(--muted); display: block; }
-  .ratio { display: flex; height: 28px; border-radius: 8px; overflow: hidden; margin-top: 20px; }
+  .ratio { display: flex; height: 28px; border-radius: 8px; overflow: hidden; margin-top: 16px; }
+
   table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 20px; }
   th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .voice td:first-child { width: 24%; font-weight: 500; }
+
   .type-sample { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; margin-top: 16px; }
   .type-sample .big { font: 600 40px/1.1 'IBM Plex Sans', sans-serif; letter-spacing: -0.02em; }
   .type-sample .serif { font: italic 400 28px/1.3 'Newsreader', Georgia, serif; }
@@ -70,43 +107,179 @@
   .codon, .aa { border-radius: 4px; padding: 0 4px; }
   .codon { background: color-mix(in srgb, var(--amber) 24%, transparent); }
   .aa { background: color-mix(in srgb, var(--coral) 18%, transparent); }
-  .dont .stage { position: relative; }
-  .dont .meta h3 { color: var(--dont); }
-  .dont .meta h3::before { content: '✕ '; }
-  .stretch img { transform: scaleX(1.45); } .rotate img { transform: rotate(-12deg); }
-  .shadow img { filter: drop-shadow(6px 8px 0 rgba(38, 33, 92, 0.45)) blur(0.4px); }
-  .busy { background: repeating-linear-gradient(90deg, #EF9F27 0 18px, #D85A30 18px 36px, #7F77DD 36px 54px); }
+
   ul.beads { list-style: none; padding: 0; margin: 12px 0 0; }
-  ul.beads li { position: relative; padding-left: 26px; margin-bottom: 8px; }
+  ul.beads li { position: relative; padding-left: 26px; margin-bottom: 8px; max-width: 70ch; }
   ul.beads li::before { content: ''; position: absolute; left: 4px; top: 0.6em; width: 10px; height: 10px; border-radius: 50%; background: var(--coral); }
   .loader { display: flex; gap: 8px; margin-top: 12px; }
   .loader span { width: 12px; height: 12px; border-radius: 50%; background: var(--coral); animation: pop 1.2s infinite ease-in-out; }
   .loader span:nth-child(2) { animation-delay: .15s; } .loader span:nth-child(3) { animation-delay: .3s; } .loader span:nth-child(4) { animation-delay: .45s; }
   @keyframes pop { 0%, 60%, 100% { transform: translateY(0); opacity: .35; } 30% { transform: translateY(-8px); opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .loader span { animation: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .loader span { animation: none; opacity: 1; } html { scroll-behavior: auto; } }
+  .cut-wrap { position: relative; display: inline-block; }
   .cut-heading { position: relative; display: inline-block; font: 600 34px/1.1 'IBM Plex Sans', sans-serif; letter-spacing: -0.02em; color: var(--lilac); clip-path: inset(0 0 48% 0); }
   .cut-heading + .cut-heading { position: absolute; color: var(--violet); clip-path: inset(60% 0 0 0); }
-  .cut-wrap { position: relative; display: inline-block; }
-  .voice td:first-child { width: 22%; font-weight: 500; }
+
   .files a { color: var(--violet); font: 500 13px 'IBM Plex Mono', monospace; }
   @media (prefers-color-scheme: dark) { .card .meta a, .files a { color: var(--haze); } }
-  footer { margin-top: 96px; font-size: 13px; color: var(--muted); }
+  .decide { margin-top: 112px; padding: 28px; border: 1px dashed var(--line); border-radius: 16px; }
+  footer { margin-top: 64px; font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
 
 <header class="cover">
-  <span class="label">Brandbook · v1.0 · December 2026</span>
-  <img src="logos/ribo-logo-primary.svg" alt="ribo logo: the word ribo cut in two purples with an amber mRNA ribbon through it">
-  <p class="tagline">Genetics, translated.</p>
-  <p class="lede">Ribo is a home for people curious about genomics and genetic engineering: news, explainers, events and opportunities, written for the next generation of biologists, not for the faculty lounge.</p>
+  <span class="label">Brandbook · v1.1 · December 2026</span>
+  <h1 style="margin:0"><img src="logos/ribo-logo-primary.svg" alt="Ribo: the word ribo cut in two purples with an amber mRNA ribbon through it"></h1>
+  <p class="tagline">Bioengineering, translated.</p>
+  <p class="lede">The latest in bioengineering for health, explained for a new generation of scientists and engineers, with the events worth attending in Europe and a better way to tell science.</p>
+  <nav class="toc" aria-label="Contents">
+    <div><span class="label">Part 1 · Brand</span><ol>
+      <li><a href="#positioning"><span>01</span>Positioning</a></li>
+      <li><a href="#field"><span>02</span>The field</a></li>
+      <li><a href="#audience"><span>03</span>Audience</a></li>
+      <li><a href="#voice"><span>04</span>Voice</a></li>
+      <li><a href="#scicomm"><span>05</span>Science communication</a></li>
+      <li><a href="#landscape"><span>06</span>Landscape</a></li>
+    </ol></div>
+    <div><span class="label">Part 2 · Identity</span><ol>
+      <li><a href="#idea"><span>07</span>The idea</a></li>
+      <li><a href="#logo"><span>08</span>Logo family</a></li>
+      <li><a href="#space"><span>09</span>Clear space and size</a></li>
+      <li><a href="#misuse"><span>10</span>Misuse</a></li>
+      <li><a href="#colour"><span>11</span>Colour</a></li>
+      <li><a href="#type"><span>12</span>Typography</a></li>
+      <li><a href="#graphics"><span>13</span>Graphic language</a></li>
+      <li><a href="#mascot"><span>14</span>Mascot</a></li>
+      <li><a href="#files"><span>15</span>Files</a></li>
+    </ol></div>
+  </nav>
 </header>
 
-<svg class="ribbon-rule" viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7q12.5 -6 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0" fill="none" stroke="#EF9F27" stroke-width="2.5"/></svg>
+<!-- ============ PART 1 · BRAND ============ -->
+<div class="part">
+  <span class="label">Part 1</span>
+  <h2>Brand</h2>
+  <p>What Ribo stands for, who it speaks to and how it sounds.</p>
+  <svg class="ribbon-rule" viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7q12.5 -6 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0" fill="none" stroke="#EF9F27" stroke-width="2.5"/></svg>
+</div>
+
+<section id="positioning">
+  <span class="label">01 · Positioning</span>
+  <h2>Where Ribo stands</h2>
+  <p class="statement">For a new generation of scientists and engineers, Ribo explains the latest in bioengineering for health, lists the events worth attending in Europe, and shows how science can be told better.</p>
+  <p>Unlike journals or trade press, Ribo sounds like the people it's written for. It isn't an academic website: it's a place where knowledge in this field is shared.</p>
+  <h3 class="sub">Mission</h3>
+  <p>Improve how engineering biology is communicated, starting with the scientists and engineers who do it.</p>
+  <h3 class="sub">The promise: read, meet, tell</h3>
+  <div class="story">
+    <div><h3>Read</h3><p>Research from anywhere in the world, explained the way a smart colleague would: what was found, how, and why it matters. Primary sources and preprint labels, always.</p></div>
+    <div><h3>Meet</h3><p>Conferences, workshops and summer schools across Europe, with the deadlines that matter.</p></div>
+    <div><h3>Tell</h3><p>Guides and examples that show how to communicate science well, in talks, posters, abstracts and posts.</p></div>
+  </div>
+</section>
+
+<section id="field">
+  <span class="label">02 · The field</span>
+  <h2>Engineering biology for health</h2>
+  <p>Where biology itself becomes the engineering material for medicine. Ribo covers it from everywhere in the world; only the events are European. Six topic areas organise the content.</p>
+  <div class="tiles">
+    <div><h3>Genome editing</h3><p>CRISPR, base and prime editing, epigenetic editing, gene drives in disease control.</p></div>
+    <div><h3>RNA medicines</h3><p>mRNA vaccines and therapeutics, self-amplifying RNA, siRNA and antisense drugs.</p></div>
+    <div><h3>Cell and tissue engineering</h3><p>CAR-T and engineered immune cells, stem cells, organoids, organ-on-chip, biomaterials, bioprinting.</p></div>
+    <div><h3>Synthetic biology for health</h3><p>Genetic circuits, living therapeutics and engineered microbes, biosensors, biomanufacturing of medicines.</p></div>
+    <div><h3>Tools and computation</h3><p>AI protein design, single-cell and spatial methods, sequencing, lab automation.</p></div>
+    <div><h3>Bio meets machine</h3><p>Bioelectronics, neural interfaces and devices that work with living tissue.</p></div>
+  </div>
+  <h3 class="sub">The thread through everything: delivery</h3>
+  <p>Getting the edit, the RNA or the cell to the right place in the body is the bottleneck the whole field shares. It runs as a recurring series across all six areas.</p>
+  <h3 class="sub">Out of scope</h3>
+  <p>Clinical practice, pharma deal flow and stock news, consumer health and wellness.</p>
+</section>
+
+<section id="audience">
+  <span class="label">03 · Audience</span>
+  <h2>A generation, not a job title</h2>
+  <p>Ribo speaks to scientists and professionals roughly under 35 to 40. That age line decides how Ribo sounds more than what it covers: the language, the formats and the tone (see <a href="#voice">Voice</a>).</p>
+  <h3 class="sub">Readers we picture</h3>
+  <div class="grid" style="margin-top:12px">
+    <div class="card persona"><div class="meta"><span class="who">PhD student or postdoc</span><h3 style="margin-top:6px">The bench scientist</h3><p>Deep in one niche. Wants the wider field explained fast, and to present their own work better.</p></div></div>
+    <div class="card persona"><div class="meta"><span class="who">Engineer or scientist in industry</span><h3 style="margin-top:6px">The builder</h3><p>Works in a biotech, medtech or startup. Wants to know which science is becoming product.</p></div></div>
+    <div class="card persona"><div class="meta"><span class="who">Student or recent graduate</span><h3 style="margin-top:6px">The newcomer</h3><p>Choosing a direction. Wants a map of the field and the events worth attending.</p></div></div>
+  </div>
+</section>
+
+<section id="voice">
+  <span class="label">04 · Voice</span>
+  <h2>A friend who aced bioengineering</h2>
+  <p>Curious, warm, precise and a little funny. Ribo explains without gatekeeping and never pretends a preprint is settled science.</p>
+  <h3 class="sub">Four principles</h3>
+  <ul class="beads">
+    <li><strong>Plain international English.</strong> For most readers in Europe, English is a second language. Short sentences, no idioms, technical terms kept and explained once.</li>
+    <li><strong>Conversational, not academic.</strong> First and second person, active voice, humour where it helps. Precise, never stiff.</li>
+    <li><strong>Visual and mobile first.</strong> Carousels, short video, diagrams and a newsletter readable on a phone. One idea per screen.</li>
+    <li><strong>Honest about the work.</strong> Failed experiments, doubts and careers are part of the story, not only breakthroughs.</li>
+  </ul>
+  <h3 class="sub">In practice</h3>
+  <table class="voice">
+    <tr><th>Principle</th><th>Write</th><th>Not</th></tr>
+    <tr><td>Lead with why it matters</td><td>Scientists can now switch genes off without cutting DNA.</td><td>A novel epigenetic silencing modality has been characterised.</td></tr>
+    <tr><td>Be exact</td><td>In mice, 7 of 10 treated animals.</td><td>A breakthrough cure.</td></tr>
+    <tr><td>Flag uncertainty</td><td>Preprint, not yet peer reviewed.</td><td>(saying nothing)</td></tr>
+    <tr><td>Keep it human</td><td>Yes, this one confused us too.</td><td>Readers are advised to consult the literature.</td></tr>
+    <tr><td>Write for second-language readers</td><td>The team cut the gene out. Then they checked every cell.</td><td>Having excised the locus, the team subsequently proceeded to verify clonality.</td></tr>
+    <tr><td>Show, don't preach</td><td>Here's the same abstract in 80 words, and what we cut.</td><td>Researchers are encouraged to improve their dissemination skills.</td></tr>
+  </table>
+  <h3 class="sub">Writing the name</h3>
+  <ul class="beads">
+    <li>In running text: <strong>Ribo</strong>, capital R. In the logo: always lowercase <em>ribo</em>.</li>
+    <li>Never RIBO, Ribo's site or The Ribo.</li>
+    <li>Tagline: <em>Bioengineering, translated.</em></li>
+  </ul>
+</section>
+
+<section id="scicomm">
+  <span class="label">05 · Science communication</span>
+  <h2>Telling science, as a skill</h2>
+  <p>Ribo doesn't explain science to the public on scientists' behalf. It shows scientists how to do it themselves, through guides and by example.</p>
+  <div class="tiles">
+    <div><h3>Before and after</h3><p>A published abstract or figure, rewritten, with notes on what changed and why.</p></div>
+    <div><h3>Talk-ready</h3><p>Guides and templates for conference talks, posters, lightning pitches and social posts about your research.</p></div>
+    <div><h3>Why it works</h3><p>Breakdowns of great science communication: the talk, figure or thread, and what makes it land.</p></div>
+    <div><h3>Every post is a demo</h3><p>Ribo's own explainers model the craft: one idea, a clear structure, an honest caveat.</p></div>
+  </div>
+</section>
+
+<section id="landscape">
+  <span class="label">06 · Landscape</span>
+  <h2>Where Ribo fits</h2>
+  <table>
+    <tr><th>Who</th><th>What they do well</th><th>What they leave open</th></tr>
+    <tr><td>Journals (Nature, Cell, Science)</td><td>Authority, first publication</td><td>Dense, siloed, not made for a phone</td></tr>
+    <tr><td>Trade press (Endpoints, Fierce, GEN, Labiotech.eu)</td><td>Deals, companies, executives</td><td>Written for investors and leaders, not for a new generation</td></tr>
+    <tr><td>Public science media (Quanta, Kurzgesagt, ScienceAlert)</td><td>Storytelling for everyone</td><td>Not specialised, and not made for people in the field</td></tr>
+    <tr><td><strong>Ribo</strong></td><td colspan="2">Specialised field, generational voice, European events, and a better way to tell science</td></tr>
+  </table>
+  <h3 class="sub">What Ribo is not</h3>
+  <ul class="beads">
+    <li>Not an academic website: no gatekeeping, no jargon walls, no lecture tone.</li>
+    <li>Not a journal: we explain and link to papers, we don't publish them.</li>
+    <li>Not investor news: funding rounds matter only when they change the science.</li>
+    <li>Not hype: no "cure" headlines, and every preprint is labelled.</li>
+  </ul>
+</section>
+
+<!-- ============ PART 2 · IDENTITY ============ -->
+<div class="part">
+  <span class="label">Part 2</span>
+  <h2>Identity</h2>
+  <p>How Ribo looks: the logo, its rules, colour, type and graphic language.</p>
+  <svg class="ribbon-rule" viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7q12.5 -6 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0" fill="none" stroke="#EF9F27" stroke-width="2.5"/></svg>
+</div>
 
 <section id="idea">
-  <span class="label">01 · The idea</span>
+  <span class="label">07 · The idea</span>
   <h2>The word is a ribosome</h2>
   <p>A ribosome is the cell's translator. The biological process it runs is literally called <em>translation</em>: it reads genetic code and turns it into a protein that does a job. Ribo does the same with science.</p>
   <div class="story">
@@ -129,7 +302,7 @@
 </section>
 
 <section id="logo">
-  <span class="label">02 · Logo family</span>
+  <span class="label">08 · Logo family</span>
   <h2>One mark, nine ways</h2>
   <p>Use the primary logo whenever there is room. Step down to the compact version, then the symbol, as space shrinks. Never redraw the logo: always use these files.</p>
   <div class="grid">
@@ -155,7 +328,7 @@
 </section>
 
 <section id="space">
-  <span class="label">03 · Clear space and size</span>
+  <span class="label">09 · Clear space and size</span>
   <h2>Give it room to read</h2>
   <p>Keep a clear space of <strong>half the x-height</strong> (the height of the "o") on every side. Nothing enters the dashed area: no text, no edges, no other logos.</p>
   <div class="clear"><img src="logos/ribo-logo-primary.svg" alt="Logo with its clear space marked"></div>
@@ -169,7 +342,7 @@
 </section>
 
 <section id="misuse">
-  <span class="label">04 · Misuse</span>
+  <span class="label">10 · Misuse</span>
   <h2>Please don't</h2>
   <p>The logo carries a piece of real biology. Most mistakes break that story.</p>
   <div class="grid">
@@ -183,7 +356,7 @@
 </section>
 
 <section id="colour">
-  <span class="label">05 · Colour</span>
+  <span class="label">11 · Colour</span>
   <h2>Purple does the talking</h2>
   <p>Science branding is mostly green and blue. Purple sets Ribo apart and feels young without being loud. Amber and coral are accents, used the way they appear in the logo: for code and for what comes out of it.</p>
   <div class="swatches">
@@ -196,10 +369,10 @@
     <div class="swatch"><div class="chip" style="background:#AFA9EC"></div><div class="info"><strong>Haze</strong>Large subunit on dark<code>#AFA9EC</code><code>RGB 175 169 236</code></div></div>
     <div class="swatch"><div class="chip" style="background:#F0997B"></div><div class="info"><strong>Coral light</strong>Amino acids on dark<code>#F0997B</code><code>RGB 240 153 123</code></div></div>
   </div>
-  <h3 style="margin-top:32px">Proportion</h3>
+  <h3 class="sub">Proportion</h3>
   <p>Roughly 60% white or mist, 25% purples, 10% ink, 5% amber and coral.</p>
   <div class="ratio" aria-hidden="true"><span style="flex:60;background:#FFFFFF;border:1px solid var(--line)"></span><span style="flex:14;background:#7F77DD"></span><span style="flex:11;background:#534AB7"></span><span style="flex:10;background:#26215C"></span><span style="flex:3;background:#EF9F27"></span><span style="flex:2;background:#D85A30"></span></div>
-  <h3 style="margin-top:32px">Accessible pairings</h3>
+  <h3 class="sub">Accessible pairings</h3>
   <table>
     <tr><th>Pairing</th><th>Contrast</th><th>Use for</th></tr>
     <tr><td>Ink on white</td><td>14.4 : 1</td><td>All body text</td></tr>
@@ -212,7 +385,7 @@
 </section>
 
 <section id="type">
-  <span class="label">06 · Typography</span>
+  <span class="label">12 · Typography</span>
   <h2>Three voices</h2>
   <p>The wordmark is custom lettering and is never typed out in a font. Everything else uses three families already used on the site.</p>
   <div class="type-sample"><span class="label">IBM Plex Sans · headlines and body</span><div class="big" style="margin-top:10px">Prime editing just got smaller</div><p style="margin-top:10px">A compact editor fits in a single viral vector, which matters for getting it into the cells that need it.</p></div>
@@ -221,40 +394,61 @@
 </section>
 
 <section id="graphics">
-  <span class="label">07 · Graphic language</span>
+  <span class="label">13 · Graphic language</span>
   <h2>Built from the logo</h2>
   <p>Three elements from the mark become the visual system across the site, posts and newsletter.</p>
   <div class="grid">
     <div class="card"><div class="stage on-white" style="flex-direction:column;align-items:stretch">
       <svg viewBox="0 0 300 14" style="width:100%;height:14px" aria-hidden="true"><path d="M0 7q10 -6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#EF9F27" stroke-width="2.5"/></svg></div>
       <div class="meta"><h3>The mRNA ribbon</h3><p>Section dividers, underlines for key terms, progress bars. Always amber, always wavy.</p></div></div>
-    <div class="card"><div class="stage on-white" style="flex-direction:column;align-items:flex-start;color:#26215C">
-      <ul class="beads"><li>3 things in gene editing this week</li><li>One explainer</li><li>One deadline you can't miss</li></ul><div class="loader" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    <div class="card"><div class="stage on-white" style="flex-direction:column;align-items:flex-start">
+      <ul class="beads"><li>3 things in gene editing this week</li><li>One explainer</li><li>One event you can't miss</li></ul><div class="loader" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
       <div class="meta"><h3>Amino-acid beads</h3><p>Bullets, step counters and loading states. Lists come in threes, like codons.</p></div></div>
     <div class="card"><div class="stage on-white"><span class="cut-wrap"><span class="cut-heading">Explainers</span><span class="cut-heading" aria-hidden="true" style="left:0;top:0">Explainers</span></span></div>
       <div class="meta"><h3>The cut</h3><p>Big section titles can borrow the two-tone cut. Use sparingly: one per page, 32px and up.</p></div></div>
   </div>
 </section>
 
-<section id="voice">
-  <span class="label">08 · Voice</span>
-  <h2>A friend who aced genetics</h2>
-  <p>Curious, warm, precise and a little funny. Ribo explains without gatekeeping and never pretends a preprint is settled science.</p>
-  <table class="voice">
-    <tr><th>Principle</th><th>Write</th><th>Not</th></tr>
-    <tr><td>Lead with why it matters</td><td>Scientists can now switch genes off without cutting DNA.</td><td>A novel epigenetic silencing modality has been characterised.</td></tr>
-    <tr><td>Be exact</td><td>In mice, 7 of 10 treated animals.</td><td>A breakthrough cure.</td></tr>
-    <tr><td>Flag uncertainty</td><td>Preprint, not yet peer reviewed.</td><td>(saying nothing)</td></tr>
-    <tr><td>Keep it human</td><td>Yes, this one confused us too.</td><td>Readers are advised to consult the literature.</td></tr>
-  </table>
-  <h3 style="margin-top:28px">Writing the name</h3>
-  <ul class="beads"><li>In running text: <strong>Ribo</strong>, capital R. In the logo: always lowercase <em>ribo</em>.</li><li>Never RIBO, Ribo's site or The Ribo.</li><li>Working tagline: <em>Genetics, translated.</em></li></ul>
+<section id="mascot">
+  <span class="label">14 · Mascot</span>
+  <h2>Meet Ribo</h2>
+  <p>The logo's ribosome, brought to life: a small, curious reader with a big appetite for papers. The amber mRNA goes in between its two halves, and the coral amino-acid chain comes out on top. Everything it does is real ribosome behaviour, which matters for an audience that will notice.</p>
+  <h3 class="sub">Personality</h3>
+  <ul class="beads">
+    <li><strong>Curious:</strong> always reading, always a little hungry for the next paper.</li>
+    <li><strong>Enthusiastic, not hype:</strong> gets excited about good science, and suspicious of big claims.</li>
+    <li><strong>Kind:</strong> laughs with readers, never at scientists or at people who got something wrong.</li>
+  </ul>
+  <h3 class="sub">Expressions mapped to content</h3>
+  <p>Each expression marks a type of content, so readers learn what a post is before they read it.</p>
+  <div class="grid">
+    <div class="card"><div class="stage on-white"><img src="mascot/ribo-mascot-reading.svg" width="150" alt="Ribo reading, a short amino-acid chain rising"></div>
+      <div class="meta"><h3>Reading</h3><p><strong>Read:</strong> explainers and research breakdowns. The default Ribo.</p></div></div>
+    <div class="card"><div class="stage on-white"><img src="mascot/ribo-mascot-discovery.svg" width="150" alt="Ribo excited, mouth open, chain spiralling up"></div>
+      <div class="meta"><h3>Big discovery</h3><p><strong>Read:</strong> a major new paper or result. The chain spirals up with excitement.</p></div></div>
+    <div class="card"><div class="stage on-white"><img src="mascot/ribo-mascot-mythbusting.svg" width="150" alt="Ribo puzzled, with a tangled chain and a question mark"></div>
+      <div class="meta"><h3>Myth-busting</h3><p><strong>Read:</strong> hype checks, preprint caveats and corrections. A claim that doesn't fold properly.</p></div></div>
+    <div class="card"><div class="stage on-white"><img src="mascot/ribo-mascot-polysome.svg" width="190" alt="Three small Ribos reading the same mRNA, each with a longer chain"></div>
+      <div class="meta"><h3>Polysome</h3><p><strong>Meet:</strong> events and conferences. Many ribosomes reading one mRNA at once is real biology: people gathering around one topic.</p></div></div>
+    <div class="card"><div class="stage on-white"><img src="mascot/ribo-mascot-explaining.svg" width="150" alt="Ribo smiling, its chain forming a speech bubble"></div>
+      <div class="meta"><h3>Explaining</h3><p><strong>Tell:</strong> science-communication guides. The protein chain folds into a speech bubble.</p></div></div>
+  </div>
+  <h3 class="sub">Where Ribo appears</h3>
+  <p>Social posts and covers, newsletter section markers, empty states, loading screens, 404 pages, stickers and event badges. Never inside or next to the logo: the logo already is a ribosome.</p>
+  <h3 class="sub">Rules</h3>
+  <ul class="beads">
+    <li>The mRNA always passes between the two halves, and the chain always comes out of the top.</li>
+    <li>No arms, legs, clothes or props: it stays a ribosome.</li>
+    <li>Only palette colours. On dark backgrounds, keep the white eyes for contrast.</li>
+    <li>Keep it off serious topics such as patient harm, research misconduct or deaths.</li>
+    <li>Minimum size: 48px tall. Below that, use the symbol.</li>
+  </ul>
 </section>
 
 <section id="files">
-  <span class="label">09 · Files</span>
+  <span class="label">15 · Files</span>
   <h2>Downloads</h2>
-  <p>All files are SVG and live in <code>docs/brand/logos/</code>. They are generated from one geometry by <code>docs/brand/build-logos.mjs</code>: change colours or proportions there and run <code>node docs/brand/build-logos.mjs</code>, never edit the SVGs by hand.</p>
+  <p>All files are SVG and live in <code>docs/brand/logos/</code> and <code>docs/brand/mascot/</code>. They are generated from one geometry by <code>docs/brand/build-logos.mjs</code>: change colours or proportions there and run <code>node docs/brand/build-logos.mjs</code>, never edit the SVGs by hand.</p>
   <table class="files">
     <tr><th>File</th><th>Use</th></tr>
     <tr><td><a href="logos/ribo-logo-primary.svg" download>ribo-logo-primary.svg</a></td><td>Default logo on light backgrounds</td></tr>
@@ -266,10 +460,25 @@
     <tr><td><a href="logos/ribo-symbol.svg" download>ribo-symbol.svg</a>, <a href="logos/ribo-symbol-on-dark.svg" download>ribo-symbol-on-dark.svg</a></td><td>Avatars, stickers, watermarks</td></tr>
     <tr><td><a href="logos/ribo-app-icon.svg" download>ribo-app-icon.svg</a></td><td>Profile pictures, app and PWA icons</td></tr>
     <tr><td><a href="logos/ribo-favicon.svg" download>ribo-favicon.svg</a></td><td>Browser tab icon</td></tr>
+    <tr><td><a href="mascot/ribo-mascot-reading.svg" download>ribo-mascot-reading.svg</a></td><td>Mascot: explainers (default)</td></tr>
+    <tr><td><a href="mascot/ribo-mascot-discovery.svg" download>ribo-mascot-discovery.svg</a></td><td>Mascot: big new results</td></tr>
+    <tr><td><a href="mascot/ribo-mascot-mythbusting.svg" download>ribo-mascot-mythbusting.svg</a></td><td>Mascot: hype checks and caveats</td></tr>
+    <tr><td><a href="mascot/ribo-mascot-polysome.svg" download>ribo-mascot-polysome.svg</a></td><td>Mascot: events</td></tr>
+    <tr><td><a href="mascot/ribo-mascot-explaining.svg" download>ribo-mascot-explaining.svg</a></td><td>Mascot: science-communication guides</td></tr>
   </table>
 </section>
 
-<footer>Ribo brandbook v1.0 · Editor: Daniela Rocha · The site still uses the earlier BioNews Europe palette in <code>DESIGN.md</code>; applying this identity there is a separate step.</footer>
+<aside class="decide" aria-labelledby="decide-title">
+  <span class="label">Still to decide</span>
+  <h3 id="decide-title" style="margin-top:10px">Open questions</h3>
+  <ul class="beads">
+    <li><strong>Credibility:</strong> a visible verification method, and possibly a few named advisers.</li>
+    <li><strong>Lead product:</strong> launch the weekly newsletter or the European events directory first, before building more.</li>
+    <li><strong>BioNews:</strong> keep it as a separate Portuguese-language brand, or present it as "from the makers of Ribo".</li>
+  </ul>
+</aside>
+
+<footer>Ribo brandbook v1.1 · Editor: Daniela Rocha · The site still uses the earlier BioNews Europe palette in <code>DESIGN.md</code>; applying this identity there is a separate step.</footer>
 </main>
 </body>
 </html>
