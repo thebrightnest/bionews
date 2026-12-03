@@ -1,0 +1,17 @@
+name: Deploy to Dokku
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dokku/github-action@master
+        with:
+          git_remote_url: "ssh://dokku@35.233.17.72:22/ribo"
+          ssh_private_key: ${{ secrets.DOKKU_SSH_KEY }}
+          branch: main
