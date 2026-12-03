@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEventChanges, getMonitorSources } from '../db/index';
+
+const sources = getMonitorSources();
+const recentChanges = getEventChanges(undefined, 20);
+---
+
+<BaseLayout title="Monitor Status — BioNews Europe" activeNav="monitor">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          Automated Source Monitors
+        </h1>
+        <p class="mt-1 text-sm text-slate-600">
+          Configured European biology societies and event aggregators monitored for new conferences and deadline changes.
+        </p>
+      </div>
+      <button
+        id="run-monitor-btn"
+        type="button"
+        class="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60 transition-colors cursor-pointer shrink-0"
+      >
+        Run Live Monitor Now
+      </button>
+    </div>
+
+    <div id="monitor-feedback" class="hidden mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"></div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs mb-10">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="px-5 py-3.5">Source</th>
+              <th class="px-5 py-3.5">Adapter</th>
+              <th class="px-5 py-3.5">Status</th>
+              <th class="px-5 py-3.5">Last Run</th>
+              <th class="px-5 py-3.5">Last Message</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {sources.map((src) => (
+              <tr class="hover:bg-slate-50/60">
+                <td class="px-5 py-4">
+                  <div class="font-semibold text-slate-900">{src.name}</div>
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-700 hover:underline">
+                    {src.url} ↗
+                  </a>
+                </td>
+                <td class="px-5 py-4 font-mono text-xs text-slate-600">{src.adapter}</td>
+                <td class="px-5 py-4">
+                  <span class:list={[
+                    'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold',
+                    src.last_status === 'ok'
+                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                      : src.last_status === 'error'
+                        ? 'bg-rose-50 text-rose-800 border border-rose-200'
+                        : 'bg-slate-100 text-slate-700 border border-slate-200'
+                  ]}>
+                    {src.last_status}
+                  </span>
+                </td>
+                <td class="px-5 py-4 font-mono text-xs text-slate-500">
+                  {src.last_run_at ? src.last_run_at.slice(0, 16).replace('T', ' ') + ' UTC' : 'Never'}
+                </td>
+                <td class="px-5 py-4 text-xs text-slate-600 max-w-xs">
+                  {src.last_message ?? 'Awaiting first run'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-lg font-semibold text-slate-900 mb-4">Recent Change Log</h2>
+      {recentChanges.length > 0 ? (
+        <ul class="divide-y divide-slate-100">
+          {recentChanges.map((ch) => (
+            <li class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+              <div>
+                <span class="inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 mr-2 capitalize">
+                  {ch.change_type.replace('_', ' ')}
+                </span>
+                <a href={`/events/${ch.event_slug}`} class="font-semibold text-slate-900 hover:text-emerald-700">
+                  {ch.event_title}
+                </a>
+                <p class="text-xs text-slate-500 mt-0.5">{ch.summary}</p>
+              </div>
+              <time class="text-xs font-mono text-slate-400 shrink-0">
+                {ch.detected_at.slice(0, 16).replace('T', ' ')} UTC
+              </time>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="text-sm text-slate-500">No changes logged yet.</p>
+      )}
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('run-monitor-btn') as HTMLButtonElement | null;
+    const feedback = document.getElementById('monitor-feedback');
+
+    btn?.addEventListener('click', async () => {
+      btn.disabled = true;
+      btn.textContent = 'Running monitors...';
+      if (feedback) feedback.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/monitor', { method: 'POST' });
+        const data = await res.json();
+        if (feedback) {
+          feedback.textContent = `Checked ${data.sourcesChecked} sources: ${data.inserted} new, ${data.updated} updated, ${data.errors} errors. Reloading...`;
+          feedback.classList.remove('hidden');
+        }
+        setTimeout(() => window.location.reload(), 900);
+      } catch (err) {
+        if (feedback) {
+          feedback.textContent = `Monitor run failed: ${err instanceof Error ? err.message : String(err)}`;
+          feedback.classList.remove('hidden');
+        }
+        btn.disabled = false;
+        btn.textContent = 'Run Live Monitor Now';
+      }
+    });
+  </script>
+</BaseLayout>

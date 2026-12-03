@@ -1,0 +1,100 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'directory' | 'monitor';
+}
+
+const {
+  title = 'BioNews Europe — European Biology Events, Conferences & Congresses',
+  description = 'Live directory and automated monitor of biology-related conferences, congresses, symposia, and workshops across Europe.',
+  activeNav = 'directory',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="BioNews Europe RSS" href="/rss.xml" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-700 text-white font-semibold tracking-tight shadow-xs group-hover:bg-emerald-800 transition-colors">
+            BN
+          </span>
+          <div>
+            <span class="block text-base font-semibold tracking-tight text-slate-900">BioNews Europe</span>
+            <span class="block text-[11px] font-medium uppercase tracking-wider text-emerald-700">Life Sciences Monitor</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2">
+          <a
+            href="/"
+            aria-current={activeNav === 'directory' ? 'page' : undefined}
+            class:list={[
+              'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
+              activeNav === 'directory'
+                ? 'bg-emerald-50 text-emerald-800'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100',
+            ]}
+          >
+            Directory &amp; Map
+          </a>
+          <a
+            href="/monitor"
+            aria-current={activeNav === 'monitor' ? 'page' : undefined}
+            class:list={[
+              'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
+              activeNav === 'monitor'
+                ? 'bg-emerald-50 text-emerald-800'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100',
+            ]}
+          >
+            Monitor Status
+          </a>
+          <a
+            href="/api/events.ics"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            title="Subscribe to iCalendar feed"
+          >
+            iCal
+          </a>
+          <a
+            href="/rss.xml"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            title="RSS Feed"
+          >
+            RSS
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white mt-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-slate-500">
+        <p>
+          <strong class="font-medium text-slate-700">BioNews Europe</strong> — Tracking European biology conferences, congresses, and workshops.
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="/api/events" class="hover:text-slate-800 underline underline-offset-4">JSON API</a>
+          <a href="/api/events.ics" class="hover:text-slate-800 underline underline-offset-4">iCal Feed</a>
+          <a href="/rss.xml" class="hover:text-slate-800 underline underline-offset-4">RSS Feed</a>
+          <a href="/monitor" class="hover:text-slate-800 underline underline-offset-4">Sources</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
