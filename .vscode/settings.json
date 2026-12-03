@@ -1,0 +1,8 @@
+{
+  "files.watcherExclude": {
+    "**/.worktrees/**": true
+  },
+  "search.exclude": {
+    "**/.worktrees/**": true
+  }
+}

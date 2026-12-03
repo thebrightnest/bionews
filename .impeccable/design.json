@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T22:25:00Z",
+  "title": "Design System: BioNews Europe",
+  "extensions": {
+    "colorMeta": {
+      "lichen-slate": {
+        "role": "primary",
+        "displayName": "Lichen Slate",
+        "canonical": "#1A2421",
+        "tonalRamp": ["#0D1210", "#1A2421", "#283632", "#3B4F49", "#546D66", "#78928B", "#A6BCB6", "#D9E5E1"]
+      },
+      "chlorophyll-sage": {
+        "role": "primary",
+        "displayName": "Chlorophyll Sage",
+        "canonical": "#2D6A4F",
+        "tonalRamp": ["#112B20", "#1E4835", "#2D6A4F", "#408A68", "#5FA886", "#88C3A7", "#B7DEC9", "#E6F0EB"]
+      },
+      "terracotta-wax": {
+        "role": "secondary",
+        "displayName": "Terracotta Wax",
+        "canonical": "#C84B31",
+        "tonalRamp": ["#4D190E", "#7D2B1A", "#A63B24", "#C84B31", "#DC6B53", "#EA927E", "#F4BCAE", "#FCEAE6"]
+      },
+      "cobalt-citation": {
+        "role": "tertiary",
+        "displayName": "Cobalt Citation",
+        "canonical": "#1D4ED8",
+        "tonalRamp": ["#0F225E", "#163494", "#1D4ED8", "#3B6CE8", "#678EF0", "#95B2F5", "#C3D5FA", "#EBF1FE"]
+      },
+      "archival-cotton": {
+        "role": "neutral",
+        "displayName": "Archival Cotton",
+        "canonical": "#F7F5EF",
+        "tonalRamp": ["#2A2823", "#4A473F", "#6E6A60", "#948F83", "#B8B3A6", "#D6D1C4", "#EFECE3", "#F7F5EF"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Newsreader)", "purpose": "Directory hero, editorial lead headlines, and social cover titles." },
+      "headline": { "displayName": "Headline (Newsreader)", "purpose": "Section headers, Top Story, and Deep Dive headings." },
+      "title": { "displayName": "Title (Newsreader)", "purpose": "Specimen event card titles and Quick Bite headers." },
+      "body": { "displayName": "Body (IBM Plex Sans)", "purpose": "Descriptions, newsletter prose, and filter controls." },
+      "label": { "displayName": "Label (IBM Plex Mono)", "purpose": "Taxonomy chips, deadline stamps, KPIs, and coordinates." }
+    },
+    "shadows": [
+      { "name": "flat-default", "value": "none", "purpose": "Surfaces remain flat at rest; depth comes from 1px hairline borders and tonal paper steps." }
+    ],
+    "motion": [
+      { "name": "snap-crisp", "value": "150ms cubic-bezier(0.2, 0, 0, 1)", "purpose": "Fast, understated border and background state transitions." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary filter and submission action in deep lichen-slate.",
+      "html": "<button class=\"ds-btn-primary\">Apply Filters</button>",
+      "css": ".ds-btn-primary { background: #1A2421; color: #F7F5EF; border: 1px solid #1A2421; border-radius: 2px; padding: 10px 18px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 150ms cubic-bezier(0.2,0,0,1); } .ds-btn-primary:hover { background: #2D6A4F; border-color: #2D6A4F; } .ds-btn-primary:focus-visible { outline: 2px solid #2D6A4F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary export and reset button on specimen-white.",
+      "html": "<button class=\"ds-btn-secondary\">Export iCal</button>",
+      "css": ".ds-btn-secondary { background: #FFFFFF; color: #1A2421; border: 1px solid #D6D1C4; border-radius: 2px; padding: 10px 16px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 150ms cubic-bezier(0.2,0,0,1); } .ds-btn-secondary:hover { background: #EFECE3; } .ds-btn-secondary:focus-visible { outline: 2px solid #2D6A4F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Urgent Deadline Stamp",
+      "kind": "chip",
+      "refersTo": "stamp-urgent",
+      "description": "Terracotta-wax stamp reserved for closing abstract deadlines.",
+      "html": "<span class=\"ds-stamp-urgent\">ABSTRACT IN 6D</span>",
+      "css": ".ds-stamp-urgent { display: inline-block; background: #FCEAE6; color: #C84B31; border: 1px solid #E5A99C; border-radius: 2px; padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Discipline Taxonomy Tag",
+      "kind": "chip",
+      "refersTo": "tag-discipline",
+      "description": "Sage-wash taxonomy label for life-science disciplines.",
+      "html": "<span class=\"ds-tag-discipline\">MOLECULAR BIOLOGY</span>",
+      "css": ".ds-tag-discipline { display: inline-block; background: #E6F0EB; color: #1A2421; border: 1px solid #B7D4C5; border-radius: 2px; padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Specimen Event Card",
+      "kind": "card",
+      "description": "Core conference card with discipline tag, deadline stamp, Newsreader title, and dashed monospace footer.",
+      "html": "<article class=\"ds-specimen-card\"><div class=\"ds-specimen-top\"><span class=\"ds-tag-discipline\">MOLECULAR BIOLOGY</span><span class=\"ds-stamp-urgent\">ABSTRACT IN 6D</span></div><h3 class=\"ds-specimen-title\">EMBO Workshop: Synthetic &amp; Systems Biology</h3><div class=\"ds-specimen-meta\"><span>Heidelberg, DE · 14–17 Oct</span><span>EMBL · Verified 2h ago</span></div></article>",
+      "css": ".ds-specimen-card { background: #FFFFFF; border: 1px solid #D6D1C4; border-radius: 2px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; transition: border-color 150ms cubic-bezier(0.2,0,0,1); } .ds-specimen-card:hover { border-color: #2D6A4F; } .ds-specimen-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .ds-specimen-title { margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 20px; font-weight: 600; color: #1A2421; line-height: 1.25; } .ds-specimen-meta { border-top: 1px dashed #D6D1C4; padding-top: 8px; display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #52605B; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Search Filter Input",
+      "kind": "input",
+      "description": "Crisp archival search field for conference queries.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Search conferences, cities, or organisms…\" />",
+      "css": ".ds-input { width: 100%; background: #FAF8F3; color: #1A2421; border: 1px solid #D6D1C4; border-radius: 2px; padding: 9px 12px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; } .ds-input::placeholder { color: #52605B; } .ds-input:focus { outline: none; border-color: #2D6A4F; box-shadow: 0 0 0 2px rgba(45,106,79,0.2); }"
+    },
+    {
+      "name": "Primary Top Navigation",
+      "kind": "nav",
+      "description": "Committed lichen-slate top bar with chlorophyll-sage active tab.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-active\" href=\"#\">Directory &amp; Map</a><a class=\"ds-nav-link\" href=\"#\">Monitor Status</a><a class=\"ds-nav-link\" href=\"#\">iCal Feed</a></nav>",
+      "css": ".ds-nav { background: #1A2421; padding: 12px 20px; display: flex; gap: 8px; border-bottom: 2px solid #2D6A4F; } .ds-nav-link { color: #CBD5E1; text-decoration: none; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; padding: 7px 14px; border-radius: 2px; border: 1px solid transparent; transition: color 150ms, background 150ms; } .ds-nav-link:hover { color: #FFFFFF; } .ds-nav-active { background: #2D6A4F; color: #F7F5EF; border-color: #95D5B2; font-weight: 500; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Nordic Herbarium & Specimen Index",
+    "overview": "BioNews Europe treats European life-science discovery with the quiet authority of a curated botanical collection and the precision of a modern research index. Instead of generic light-gray SaaS cards or clinical hospital minimalism, the system pairs warm archival cotton grounds with deep lichen-slate structural framing, crisp 1px hairline rules, and high-contrast specimen tags that surface abstract deadlines and taxonomic disciplines at a glance.\n\nThis guideline governs three connected surfaces as one coherent publication family: the Web App & Directory (Astro conference directory, multi-facet filters, Leaflet map, and /monitor status dashboard), the Editorial Blog & Weekly Newsletter (5-part reading architecture with Top Story, Quick Bites, and Deep Dive), and Social & Visual Templates (1080x1350 Instagram cards, carousels, and 9:16 Reels). Across all three, typography and color do real informational work—separating editorial narrative from tabular scientific metadata.",
+    "keyCharacteristics": [
+      "Warm archival cotton ground paired with a committed deep lichen-slate navigation shell",
+      "Editorial serif headings (Newsreader) contrasted against tabular monospace metadata (IBM Plex Mono)",
+      "Flat, unshadowed surfaces structured by crisp 1px solid and dashed hairline dividers",
+      "Terracotta-wax (#C84B31) reserved strictly for urgent abstract cutoffs, critical monitor alerts, and breaking-discovery callouts",
+      "Scientific nomenclature discipline: italicized binomials (Escherichia coli), italicized genes (TP53), roman proteins (p53), and tabular-numeral countdowns"
+    ],
+    "rules": [
+      {
+        "name": "The Specimen Stamp Rule",
+        "body": "Terracotta-wax (#C84B31) is reserved exclusively for time-critical abstract deadlines, degraded monitor alerts, and breaking-discovery flags. Never use it for decorative icons or neutral buttons—its rarity makes urgency unmistakable.",
+        "section": "colors"
+      },
+      {
+        "name": "The Archival Ground Rule",
+        "body": "Never place pure #000000 text on #FFFFFF across full pages. Anchor the reading and directory canvas in archival-cotton (#F7F5EF) with lichen-slate (#1A2421) ink to eliminate clinical glare during long research sessions.",
+        "section": "colors"
+      },
+      {
+        "name": "The Taxonomic Precision Rule",
+        "body": "Italicize all binomial species names (Felis catus, Escherichia coli) and gene symbols (TP53, cas9) in Newsreader or IBM Plex Sans italic; keep protein names (p53, Cas9) roman. Set all deadline countdowns, KPI totals, and geographic coordinates in IBM Plex Mono with tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Cards, filter bars, and KPI tiles have zero box-shadow at rest. Interactive focus and hover states respond with border color shifts (hairline-stone -> chlorophyll-sage) or crisp 2px focus rings—never fuzzy elevation lifts.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use IBM Plex Mono with tabular-nums for all event counts, deadline countdowns, and geographic coordinates.",
+      "Do reserve terracotta-wax (#C84B31) strictly for closing abstract deadlines, critical monitor failures, and breaking-news headers.",
+      "Do preserve the 1px dashed #D6D1C4 metadata footer separator on event cards, Deep Dive boxes, and social templates.",
+      "Do maintain WCAG AA contrast (>=4.5:1) across all text on archival-cotton, herbarium-cream, and lichen-slate."
+    ],
+    "donts": [
+      "Don't use generic 9999px pill badges or heavy box-shadow drop shadows on cards.",
+      "Don't place pure #000000 ink on #FFFFFF backgrounds for full-page reading or directory layouts.",
+      "Don't mix decorative illustrations or unverified claims into the directory or editorial templates without primary DOI/source attribution."
+    ]
+  }
+}

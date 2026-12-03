@@ -1,0 +1,7 @@
+{
+  "commands": [
+    { "name": "lint", "command": "make lint" },
+    { "name": "type-check", "command": "make type-check" },
+    { "name": "test", "command": "make test" }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "integration_mode": "pr-per-task",
+  "validate_command": "make validate",
+  "lint_command": "make lint"
+}

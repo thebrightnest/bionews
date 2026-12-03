@@ -6,3 +6,11 @@ data/*.db-wal
 data/*.db-shm
 .env
 .DS_Store
+
+# Active/draft plan scratch & AET runtime artifacts
+docs/plans/active/
+.agents/work-history.jsonl
+.agents/runs/
+.agents/smoke/last-run.json
+.worktrees/
+.impeccable/hook.cache.json

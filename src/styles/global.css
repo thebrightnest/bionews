@@ -1,18 +1,64 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+:root {
+  --color-lichen-slate: #1A2421;
+  --color-chlorophyll-sage: #2D6A4F;
+  --color-seafoam-tint: #95D5B2;
+  --color-terracotta-wax: #C84B31;
+  --color-terracotta-tint: #FCEAE6;
+  --color-cobalt-citation: #1D4ED8;
+  --color-archival-cotton: #F7F5EF;
+  --color-herbarium-cream: #EFECE3;
+  --color-specimen-white: #FFFFFF;
+  --color-hairline-stone: #D6D1C4;
+  --color-moss-muted: #52605B;
+  --color-sage-wash: #E6F0EB;
+}
+
 @layer base {
+  html {
+    background-color: var(--color-archival-cotton);
+    color: var(--color-lichen-slate);
+    scrollbar-color: var(--color-hairline-stone) var(--color-archival-cotton);
+  }
+
   body {
     font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #f8faf9;
-    color: #0f172a;
+    background-color: var(--color-archival-cotton);
+    color: var(--color-lichen-slate);
+    caret-color: var(--color-chlorophyll-sage);
     -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-chlorophyll-sage);
+    color: var(--color-archival-cotton);
+  }
+
+  a {
+    text-underline-offset: 3px;
   }
 }
 
+.font-display {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
 .leaflet-container {
-  font-family: inherit;
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 2px;
+  border: 1px solid var(--color-hairline-stone);
+  box-shadow: 0 2px 8px rgba(26, 36, 33, 0.08);
 }
 
 .bio-marker-icon {

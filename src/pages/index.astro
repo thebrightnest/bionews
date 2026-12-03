@@ -15,64 +15,60 @@ const options = getFilterOptions();
 ---
 
 <BaseLayout activeNav="directory">
-  <section class="border-b border-slate-200 bg-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+  <section class="border-b border-[#D6D1C4] bg-[#F7F5EF]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
       <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
         <div class="max-w-2xl">
-          <p class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 border border-emerald-200/80 mb-4">
-            <span class="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" aria-hidden="true"></span>
-            Automated European Life Sciences Directory
-          </p>
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+          <h1 class="font-display text-3xl sm:text-[2.375rem] font-semibold tracking-[-0.015em] leading-[1.08] text-[#1A2421]">
             Biology Conferences &amp; Congresses in Europe
           </h1>
-          <p class="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed">
+          <p class="mt-3 text-[15px] sm:text-base text-[#52605B] leading-relaxed max-w-[65ch]">
             Discover, filter, and monitor upcoming European biology meetings, abstract deadlines, and workshops across molecular biology, genomics, microbiology, neuroscience, and bioinformatics.
           </p>
         </div>
 
-        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 shrink-0">
-          <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
-            <dt class="text-xs font-medium text-slate-500">Tracked Events</dt>
-            <dd class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">{stats.totalEvents}</dd>
+        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+          <div class="rounded-[2px] border border-[#D6D1C4] bg-[#EFECE3] px-4 py-3">
+            <dt class="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B]">Tracked Events</dt>
+            <dd class="mt-1 font-mono-tabular text-2xl font-medium text-[#1A2421]">{stats.totalEvents}</dd>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
-            <dt class="text-xs font-medium text-slate-500">Countries</dt>
-            <dd class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">{stats.countriesCount}</dd>
+          <div class="rounded-[2px] border border-[#D6D1C4] bg-[#EFECE3] px-4 py-3">
+            <dt class="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B]">Countries</dt>
+            <dd class="mt-1 font-mono-tabular text-2xl font-medium text-[#1A2421]">{stats.countriesCount}</dd>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
-            <dt class="text-xs font-medium text-slate-500">Open Deadlines</dt>
-            <dd class="mt-1 text-2xl font-bold text-emerald-700 tabular-nums">{stats.openDeadlinesCount}</dd>
+          <div class="rounded-[2px] border border-[#D6D1C4] bg-[#EFECE3] px-4 py-3">
+            <dt class="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B]">Open Deadlines</dt>
+            <dd class="mt-1 font-mono-tabular text-2xl font-medium text-[#C84B31]">{stats.openDeadlinesCount}</dd>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
-            <dt class="text-xs font-medium text-slate-500">Live Monitors</dt>
-            <dd class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">{stats.activeSourcesCount}</dd>
+          <div class="rounded-[2px] border border-[#D6D1C4] bg-[#EFECE3] px-4 py-3">
+            <dt class="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B]">Live Monitors</dt>
+            <dd class="mt-1 font-mono-tabular text-2xl font-medium text-[#2D6A4F]">{stats.activeSourcesCount}</dd>
           </div>
         </dl>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-    <search class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-6">
+    <search class="block rounded-[2px] border border-[#D6D1C4] bg-[#FFFFFF] p-4">
       <form id="filter-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
         <div class="lg:col-span-2">
-          <label for="filter-q" class="block text-xs font-medium text-slate-600 mb-1">Search</label>
+          <label for="filter-q" class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B] mb-1">Search</label>
           <input
             id="filter-q"
             name="q"
             type="search"
             placeholder="Title, city, organizer, topic..."
-            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            class="w-full rounded-[2px] border border-[#D6D1C4] bg-[#FAF8F3] px-3 py-2 text-sm text-[#1A2421] placeholder:text-[#52605B]/80 focus:border-[#2D6A4F] focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/20"
           />
         </div>
 
         <div>
-          <label for="filter-country" class="block text-xs font-medium text-slate-600 mb-1">Country</label>
+          <label for="filter-country" class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B] mb-1">Country</label>
           <select
             id="filter-country"
             name="country"
-            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            class="w-full rounded-[2px] border border-[#D6D1C4] bg-[#FAF8F3] px-3 py-2 text-sm text-[#1A2421] focus:border-[#2D6A4F] focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/20"
           >
             <option value="all">All countries</option>
             {options.countries.map((c) => <option value={c}>{c}</option>)}
@@ -80,11 +76,11 @@ const options = getFilterOptions();
         </div>
 
         <div>
-          <label for="filter-discipline" class="block text-xs font-medium text-slate-600 mb-1">Discipline</label>
+          <label for="filter-discipline" class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B] mb-1">Discipline</label>
           <select
             id="filter-discipline"
             name="discipline"
-            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            class="w-full rounded-[2px] border border-[#D6D1C4] bg-[#FAF8F3] px-3 py-2 text-sm text-[#1A2421] focus:border-[#2D6A4F] focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/20"
           >
             <option value="all">All disciplines</option>
             {options.disciplines.map((d) => <option value={d}>{d}</option>)}
@@ -92,11 +88,11 @@ const options = getFilterOptions();
         </div>
 
         <div>
-          <label for="filter-format" class="block text-xs font-medium text-slate-600 mb-1">Format</label>
+          <label for="filter-format" class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B] mb-1">Format</label>
           <select
             id="filter-format"
             name="format"
-            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            class="w-full rounded-[2px] border border-[#D6D1C4] bg-[#FAF8F3] px-3 py-2 text-sm text-[#1A2421] focus:border-[#2D6A4F] focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/20"
           >
             <option value="all">All formats</option>
             {options.formats.map((f) => <option value={f}>{f}</option>)}
@@ -104,58 +100,58 @@ const options = getFilterOptions();
         </div>
 
         <div>
-          <label for="filter-type" class="block text-xs font-medium text-slate-600 mb-1">Event Type</label>
+          <label for="filter-type" class="block font-mono-tabular text-[11px] font-medium uppercase tracking-[0.08em] text-[#52605B] mb-1">Event Type</label>
           <select
             id="filter-type"
             name="eventType"
-            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            class="w-full rounded-[2px] border border-[#D6D1C4] bg-[#FAF8F3] px-3 py-2 text-sm text-[#1A2421] focus:border-[#2D6A4F] focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/20"
           >
             <option value="all">All types</option>
             {options.eventTypes.map((t) => <option value={t}>{t}</option>)}
           </select>
         </div>
 
-        <div class="sm:col-span-2 lg:col-span-6 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div class="sm:col-span-2 lg:col-span-6 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-dashed border-[#D6D1C4]">
           <div class="flex flex-wrap items-center gap-4">
-            <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer select-none">
+            <label class="inline-flex items-center gap-2 text-sm text-[#1A2421] cursor-pointer select-none">
               <input
                 id="filter-deadline"
                 type="checkbox"
-                class="h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+                class="h-4 w-4 rounded-[2px] border-[#D6D1C4] accent-[#2D6A4F] focus:ring-[#2D6A4F]"
               />
               <span>Open deadlines only</span>
             </label>
             <button
               id="filter-reset"
               type="button"
-              class="text-xs font-medium text-slate-500 hover:text-slate-900 underline underline-offset-4"
+              class="font-mono-tabular text-xs font-medium uppercase tracking-wider text-[#52605B] hover:text-[#1A2421] underline cursor-pointer"
             >
               Reset filters
             </button>
-            <span id="results-count" class="text-sm font-medium text-slate-600">
+            <span id="results-count" class="font-mono-tabular text-xs font-medium text-[#52605B]">
               Showing {events.length} events
             </span>
           </div>
 
-          <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="View mode">
+          <div class="inline-flex rounded-[2px] border border-[#D6D1C4] bg-[#EFECE3] p-0.5" role="group" aria-label="View mode">
             <button
               type="button"
               data-view="split"
-              class="view-btn px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs"
+              class="view-btn px-3 py-1 rounded-[2px] font-mono-tabular text-xs font-medium bg-[#1A2421] text-[#F7F5EF] cursor-pointer transition-colors"
             >
               Split
             </button>
             <button
               type="button"
               data-view="list"
-              class="view-btn px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900"
+              class="view-btn px-3 py-1 rounded-[2px] font-mono-tabular text-xs font-medium text-[#52605B] hover:text-[#1A2421] cursor-pointer transition-colors"
             >
               List
             </button>
             <button
               type="button"
               data-view="map"
-              class="view-btn px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900"
+              class="view-btn px-3 py-1 rounded-[2px] font-mono-tabular text-xs font-medium text-[#52605B] hover:text-[#1A2421] cursor-pointer transition-colors"
             >
               Map
             </button>
@@ -166,13 +162,13 @@ const options = getFilterOptions();
 
     <div id="workspace-grid" class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div id="list-pane" class="lg:col-span-7 space-y-4">
-        <div id="events-list" class="space-y-4">
+        <div id="events-list" class="space-y-3.5">
           {events.map((ev) => {
             const abs = getDeadlineStatus(ev.abstract_deadline);
             const reg = getDeadlineStatus(ev.registration_deadline);
             return (
               <article
-                class="event-card rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-emerald-300 transition-colors"
+                class="event-card rounded-[2px] border border-[#D6D1C4] bg-[#FFFFFF] p-5 hover:border-[#2D6A4F] transition-colors"
                 data-event-id={ev.id}
                 data-title={ev.title.toLowerCase()}
                 data-organizer={ev.organizer.toLowerCase()}
@@ -185,69 +181,77 @@ const options = getFilterOptions();
                 data-open-deadline={abs.isOpen || reg.isOpen ? 'true' : 'false'}
               >
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class:list={['inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium', getDisciplineBadgeClass(ev.discipline)]}>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class:list={['inline-flex items-center rounded-[2px] border px-2 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em]', getDisciplineBadgeClass(ev.discipline)]}>
                       {ev.discipline}
                     </span>
-                    <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                    <span class="inline-flex items-center rounded-[2px] border border-[#D6D1C4] bg-[#EFECE3] px-2 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em] text-[#52605B]">
                       {ev.event_type}
                     </span>
-                    <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                    <span class="inline-flex items-center rounded-[2px] border border-[#D6D1C4] bg-[#FAF8F3] px-2 py-0.5 font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em] text-[#52605B]">
                       {ev.format}
                     </span>
                   </div>
-                  <time class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/70">
+                  <time class="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.06em] text-[#1A2421] bg-[#E6F0EB] px-2.5 py-0.5 rounded-[2px] border border-[#B7D4C5]">
                     {formatDateRange(ev.start_date, ev.end_date)}
                   </time>
                 </div>
 
-                <h2 class="text-lg font-semibold text-slate-900 leading-snug">
-                  <a href={`/events/${ev.slug}`} class="hover:text-emerald-700 transition-colors">
+                <h2 class="font-display text-xl font-semibold text-[#1A2421] leading-snug">
+                  <a href={`/events/${ev.slug}`} class="hover:text-[#2D6A4F] transition-colors">
                     {ev.title}
                   </a>
                 </h2>
 
-                <p class="mt-1 text-sm font-medium text-slate-600">
-                  {ev.organizer} · <span class="text-slate-800">{ev.city}, {ev.country}</span>
+                <p class="mt-1 text-sm font-medium text-[#52605B]">
+                  {ev.organizer} · <span class="text-[#1A2421]">{ev.city}, {ev.country}</span>
                 </p>
 
-                <p class="mt-2.5 text-sm text-slate-600 line-clamp-2 leading-relaxed">
+                <p class="mt-2.5 text-[15px] text-[#52605B] line-clamp-2 leading-relaxed">
                   {ev.description}
                 </p>
 
-                <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <div class="flex flex-wrap items-center gap-3">
+                <div class="mt-4 pt-3 border-t border-dashed border-[#D6D1C4] flex flex-wrap items-center justify-between gap-3 font-mono-tabular text-xs">
+                  <div class="flex flex-wrap items-center gap-2.5">
                     {ev.abstract_deadline && (
                       <span class:list={[
-                        'inline-flex items-center gap-1 font-medium',
-                        abs.tone === 'amber' ? 'text-amber-700' : abs.tone === 'emerald' ? 'text-emerald-700' : 'text-slate-500'
+                        'inline-flex items-center rounded-[2px] border px-2 py-0.5 font-medium',
+                        abs.tone === 'terracotta'
+                          ? 'bg-[#FCEAE6] text-[#C84B31] border-[#E5A99C]'
+                          : abs.tone === 'sage'
+                            ? 'bg-[#E6F0EB] text-[#2D6A4F] border-[#B7D4C5]'
+                            : 'bg-[#FAF8F3] text-[#52605B] border-[#D6D1C4]'
                       ]}>
-                        Abstract: {abs.label}
+                        ABS: {abs.label}
                       </span>
                     )}
                     {ev.registration_deadline && (
                       <span class:list={[
-                        'inline-flex items-center gap-1 font-medium',
-                        reg.tone === 'amber' ? 'text-amber-700' : reg.tone === 'emerald' ? 'text-emerald-700' : 'text-slate-500'
+                        'inline-flex items-center rounded-[2px] border px-2 py-0.5 font-medium',
+                        reg.tone === 'terracotta'
+                          ? 'bg-[#FCEAE6] text-[#C84B31] border-[#E5A99C]'
+                          : reg.tone === 'sage'
+                            ? 'bg-[#E6F0EB] text-[#2D6A4F] border-[#B7D4C5]'
+                            : 'bg-[#FAF8F3] text-[#52605B] border-[#D6D1C4]'
                       ]}>
-                        Reg: {reg.label}
+                        REG: {reg.label}
                       </span>
                     )}
                   </div>
 
-                  <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-4">
                     {ev.lat !== null && ev.lng !== null && (
                       <button
                         type="button"
-                        class="locate-btn font-medium text-slate-600 hover:text-emerald-700 cursor-pointer"
+                        class="locate-btn font-medium text-[#52605B] hover:text-[#2D6A4F] underline cursor-pointer"
                         data-id={ev.id}
                       >
-                        Locate on map
+                        Locate
                       </button>
                     )}
                     <a
                       href={`/events/${ev.slug}`}
-                      class="font-semibold text-emerald-700 hover:text-emerald-800"
+                      class="font-medium text-[#1D4ED8] hover:text-[#1A2421] underline"
                     >
                       Details →
                     </a>
@@ -258,21 +262,21 @@ const options = getFilterOptions();
           })}
         </div>
 
-        <div id="empty-state" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p class="text-base font-semibold text-slate-800">No matching events found</p>
-          <p class="mt-1 text-sm text-slate-500">Try clearing one or more filters to see all European biology events.</p>
+        <div id="empty-state" class="hidden rounded-[2px] border border-dashed border-[#D6D1C4] bg-[#FFFFFF] p-10 text-center">
+          <p class="font-display text-lg font-semibold text-[#1A2421]">No matching events found</p>
+          <p class="mt-1 text-sm text-[#52605B]">Try clearing one or more filters to see all European biology events.</p>
         </div>
       </div>
 
       <aside id="map-pane" class="lg:col-span-5 lg:sticky lg:top-20">
-        <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs">
-          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-            <h2 class="text-sm font-semibold text-slate-900">Europe Event Map</h2>
-            <span id="map-count" class="text-xs font-medium text-slate-500">
+        <div class="rounded-[2px] border border-[#D6D1C4] bg-[#FFFFFF] overflow-hidden">
+          <div class="px-4 py-3 border-b border-[#D6D1C4] bg-[#EFECE3] flex items-center justify-between">
+            <h2 class="font-mono-tabular text-xs font-medium uppercase tracking-[0.08em] text-[#1A2421]">Europe Event Map</h2>
+            <span id="map-count" class="font-mono-tabular text-xs font-medium text-[#52605B]">
               {events.filter((e) => e.lat !== null && e.lng !== null).length} pinned
             </span>
           </div>
-          <div id="europe-map" class="h-[460px] lg:h-[600px] w-full bg-slate-100"></div>
+          <div id="europe-map" class="h-[460px] lg:h-[600px] w-full bg-[#EFECE3]"></div>
         </div>
       </aside>
     </div>
@@ -309,7 +313,7 @@ const options = getFilterOptions();
 
     if (mapEl) {
       map = L.map(mapEl, { scrollWheelZoom: true }).setView([50.2, 10.5], 4);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5koi_1_2541ec90ec7013961857f638', {
         attribution: '&copy; OpenStreetMap &copy; CARTO',
         maxZoom: 18,
       }).addTo(map);
@@ -327,20 +331,20 @@ const options = getFilterOptions();
         pinned++;
 
         const marker = L.circleMarker([ev.lat, ev.lng], {
-          radius: 8,
-          fillColor: '#047857',
-          color: '#ffffff',
+          radius: 7,
+          fillColor: '#1A2421',
+          color: '#2D6A4F',
           weight: 2,
           opacity: 1,
-          fillOpacity: 0.9,
+          fillOpacity: 0.92,
         });
 
         const popupHtml = `
-          <div style="min-width:200px;font-family:inherit;">
-            <div style="font-size:11px;font-weight:600;color:#047857;margin-bottom:2px;">${ev.discipline} · ${ev.start_date}</div>
-            <div style="font-size:13px;font-weight:700;color:#0f172a;line-height:1.3;margin-bottom:4px;">${ev.title}</div>
-            <div style="font-size:12px;color:#475569;margin-bottom:8px;">${ev.city}, ${ev.country} (${ev.format})</div>
-            <a href="/events/${ev.slug}" style="font-size:12px;font-weight:600;color:#047857;text-decoration:none;">View event details →</a>
+          <div style="min-width:210px;font-family:'IBM Plex Sans',sans-serif;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:#2D6A4F;margin-bottom:4px;">${ev.discipline} · ${ev.start_date}</div>
+            <div style="font-family:'Newsreader',serif;font-size:16px;font-weight:600;color:#1A2421;line-height:1.25;margin-bottom:4px;">${ev.title}</div>
+            <div style="font-size:12px;color:#52605B;margin-bottom:8px;">${ev.city}, ${ev.country} (${ev.format})</div>
+            <a href="/events/${ev.slug}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#1D4ED8;text-decoration:underline;">View specimen details →</a>
           </div>
         `;
         marker.bindPopup(popupHtml);
@@ -442,10 +446,9 @@ const options = getFilterOptions();
         const view = btn.dataset.view;
         viewButtons.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('bg-white', active);
-          b.classList.toggle('text-slate-900', active);
-          b.classList.toggle('shadow-xs', active);
-          b.classList.toggle('text-slate-600', !active);
+          b.classList.toggle('bg-[#1A2421]', active);
+          b.classList.toggle('text-[#F7F5EF]', active);
+          b.classList.toggle('text-[#52605B]', !active);
         });
 
         if (view === 'list') {

@@ -19,11 +19,11 @@ export function formatDateRange(start: string, end: string): string {
 
 export function getDeadlineStatus(deadline: string | null): {
   label: string;
-  tone: 'emerald' | 'amber' | 'slate';
+  tone: 'terracotta' | 'sage' | 'muted';
   isOpen: boolean;
 } {
   if (!deadline) {
-    return { label: 'Not specified', tone: 'slate', isOpen: false };
+    return { label: 'Not specified', tone: 'muted', isOpen: false };
   }
   const now = new Date();
   const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
@@ -31,26 +31,26 @@ export function getDeadlineStatus(deadline: string | null): {
   const days = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
 
   if (days < 0) {
-    return { label: `Closed (${deadline})`, tone: 'slate', isOpen: false };
+    return { label: `Closed (${deadline})`, tone: 'muted', isOpen: false };
   }
   if (days <= 21) {
-    return { label: `${days}d left (${deadline})`, tone: 'amber', isOpen: true };
+    return { label: `${days}d left (${deadline})`, tone: 'terracotta', isOpen: true };
   }
-  return { label: `${days}d left (${deadline})`, tone: 'emerald', isOpen: true };
+  return { label: `${days}d left (${deadline})`, tone: 'sage', isOpen: true };
 }
 
 const DISCIPLINE_STYLES: Record<string, string> = {
-  'Molecular Biology': 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  'Genetics & Genomics': 'bg-teal-50 text-teal-800 border-teal-200',
-  Microbiology: 'bg-lime-50 text-lime-800 border-lime-200',
-  Neuroscience: 'bg-indigo-50 text-indigo-800 border-indigo-200',
-  Bioinformatics: 'bg-sky-50 text-sky-800 border-sky-200',
-  'Ecology & Evolution': 'bg-green-50 text-green-800 border-green-200',
-  Immunology: 'bg-rose-50 text-rose-800 border-rose-200',
-  'Cell Biology': 'bg-amber-50 text-amber-800 border-amber-200',
-  Biotechnology: 'bg-violet-50 text-violet-800 border-violet-200',
+  'Molecular Biology': 'bg-[#E6F0EB] text-[#1A2421] border-[#B7D4C5]',
+  'Genetics & Genomics': 'bg-[#E6F0EB] text-[#1A2421] border-[#95D5B2]',
+  Microbiology: 'bg-[#EEF2E6] text-[#1A2421] border-[#C5D1B2]',
+  Neuroscience: 'bg-[#EBF1FE] text-[#1E3A8A] border-[#BFDBFE]',
+  Bioinformatics: 'bg-[#E8F4F8] text-[#0F4C5C] border-[#B8D8E3]',
+  'Ecology & Evolution': 'bg-[#E6F0EB] text-[#2D6A4F] border-[#B7D4C5]',
+  Immunology: 'bg-[#FCEAE6] text-[#9A3412] border-[#E5A99C]',
+  'Cell Biology': 'bg-[#EFECE3] text-[#1A2421] border-[#D6D1C4]',
+  Biotechnology: 'bg-[#EEF0F7] text-[#1E293B] border-[#CBD5E1]',
 };
 
 export function getDisciplineBadgeClass(discipline: string): string {
-  return DISCIPLINE_STYLES[discipline] ?? 'bg-slate-100 text-slate-700 border-slate-200';
+  return DISCIPLINE_STYLES[discipline] ?? 'bg-[#EFECE3] text-[#1A2421] border-[#D6D1C4]';
 }

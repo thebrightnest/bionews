@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[pre-commit] Running lint, type-check, tests, and secret scan..."
+npm run lint
+npm run type-check
+npm test
+
+if grep -rnE "(AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{36}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----)" src/ tests/ 2>/dev/null; then
+  echo "[pre-commit] ERROR: Potential secret detected in src/ or tests/."
+  exit 1
+fi

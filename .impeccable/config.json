@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "plex mono\",monospace",
+        "createdAt": "2026-12-03T22:57:56.526Z",
+        "reason": "Claude: DESIGN.md already declares IBM Plex Sans and IBM Plex Mono; the finding comes from the quoted family name in the CSS"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "plex sans\",system-ui,sans-serif",
+        "createdAt": "2026-12-03T22:57:56.541Z",
+        "reason": "Claude: DESIGN.md already declares IBM Plex Sans and IBM Plex Mono; the finding comes from the quoted family name in the CSS"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "plex sans\",sans-serif",
+        "createdAt": "2026-12-03T22:57:56.557Z",
+        "reason": "Claude: DESIGN.md already declares IBM Plex Sans and IBM Plex Mono; the finding comes from the quoted family name in the CSS"
+      }
+    ]
+  }
+}
