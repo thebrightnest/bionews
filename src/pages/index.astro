@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getDashboardStats, getFilterOptions, queryEvents } from '../db/index';
 import { seedDatabase } from '../db/seed';
 import { formatDateRange, getDeadlineStatus, getDisciplineBadgeClass } from '../lib/format';
+import { buildWebsiteJsonLd, resolveSiteUrl } from '../lib/seo';
 
 let stats = getDashboardStats();
 if (stats.totalEvents === 0) {
@@ -12,9 +13,10 @@ if (stats.totalEvents === 0) {
 
 const events = queryEvents();
 const options = getFilterOptions();
+const websiteJsonLd = buildWebsiteJsonLd(resolveSiteUrl(Astro.site, Astro.url));
 ---
 
-<BaseLayout activeNav="directory">
+<BaseLayout activeNav="directory" canonicalPath="/" jsonLd={websiteJsonLd}>
   <section class="bg-[#FFFFFF] border-b border-[#E4E1F5]">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 pb-8">
       <h1 class="text-3xl sm:text-[2.5rem] font-semibold tracking-[-0.02em] leading-[1.1] text-[#26215C] max-w-3xl">

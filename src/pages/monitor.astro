@@ -6,7 +6,11 @@ const sources = getMonitorSources();
 const recentChanges = getEventChanges(undefined, 20);
 ---
 
-<BaseLayout title="Monitor Status — Ribo Europe" activeNav="monitor">
+<BaseLayout
+  title="Monitor Status"
+  description="Which conference sources Ribo Europe checks, when each was last scraped, and the latest changes detected to European biology event dates and deadlines."
+  activeNav="monitor"
+>
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
       <div>

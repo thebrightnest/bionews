@@ -2,9 +2,24 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 4321
+    },
+    {
       "name": "brandbook",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4380", "--directory", "docs/brand"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4380",
+        "--directory",
+        "docs/brand"
+      ],
       "port": 4380
     }
   ]

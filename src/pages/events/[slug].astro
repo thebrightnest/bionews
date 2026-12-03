@@ -2,20 +2,35 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getEventBySlug, getEventChanges } from '../../db/index';
 import { formatDateRange, getDeadlineStatus, getDisciplineBadgeClass } from '../../lib/format';
+import { DEFAULT_OG_IMAGE, absoluteUrl, buildEventDescription, buildEventJsonLd, resolveSiteUrl } from '../../lib/seo';
 
 const { slug } = Astro.params;
 const event = slug ? getEventBySlug(slug) : null;
 
 if (!event) {
-  return Astro.redirect('/');
+  return Astro.rewrite('/404');
 }
 
 const changes = getEventChanges(event.id, 10);
 const abs = getDeadlineStatus(event.abstract_deadline);
 const reg = getDeadlineStatus(event.registration_deadline);
+
+const siteUrl = resolveSiteUrl(Astro.site, Astro.url);
+const canonicalPath = `/events/${event.slug}`;
+const eventJsonLd = buildEventJsonLd(
+  event,
+  absoluteUrl(canonicalPath, siteUrl),
+  absoluteUrl(DEFAULT_OG_IMAGE, siteUrl)
+);
 ---
 
-<BaseLayout title={`${event.title} — Ribo Europe`} activeNav="directory">
+<BaseLayout
+  title={event.title}
+  description={buildEventDescription(event)}
+  canonicalPath={canonicalPath}
+  jsonLd={eventJsonLd}
+  activeNav="directory"
+>
   <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8">
     <nav aria-label="Breadcrumb" class="mb-6 font-mono-tabular text-xs uppercase tracking-wider text-[#5E5A78]">
       <a href="/" class="text-[#534AB7] hover:text-[#26215C] underline">← Back to European Biology Events</a>
