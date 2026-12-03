@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ribo Says Hi</title>
+<meta name="description" content="Ribo, the ribosome mascot, reads its way along an mRNA and waves hello with the amino-acid chain it just made.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lilac: #7F77DD; --violet: #534AB7; --ink: #26215C; --amber: #EF9F27;
+    --coral: #D85A30; --mist: #EEEDFE; --haze: #AFA9EC; --coral-light: #F0997B;
+    --page: #FBFAFF; --surface: #FFFFFF; --text: #1C1838; --muted: #5E5A78;
+    --line: #E4E1F5; --glow: #EEEDFE; --focus: #534AB7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #14112B; --surface: #1D1940; --text: #F1EFFC; --muted: #B3AED6;
+      --line: #332E5E; --glow: #241F4F; --focus: #AFA9EC;
+    }
+  }
+  :root[data-theme="dark"] {
+    --page: #14112B; --surface: #1D1940; --text: #F1EFFC; --muted: #B3AED6;
+    --line: #332E5E; --glow: #241F4F; --focus: #AFA9EC;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; grid-template-rows: auto 1fr auto; min-height: 100%;
+    background: radial-gradient(60% 55% at 50% 52%, var(--glow), transparent 70%), var(--page);
+    color: var(--text); font: 400 16px/1.6 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  header, footer { padding: 20px 24px; max-width: 1100px; width: 100%; margin: 0 auto; }
+  .label { font: 500 12px/1.2 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: italic 400 30px/1.15 'Newsreader', Georgia, serif; margin: 0; }
+  #stage { position: relative; min-height: 340px; overflow: hidden; cursor: pointer; }
+  #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.6s ease; }
+  #stage canvas.ready { opacity: 1; }
+  .anchor { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+  .bubble {
+    position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 8px 18px 10px; box-shadow: 0 10px 30px -12px rgba(38, 33, 92, 0.35);
+    transform: scale(0.2); opacity: 0; transform-origin: 18px 100%;
+    white-space: nowrap;
+  }
+  .flip .bubble { transform-origin: calc(100% - 18px) 100%; }
+  /* ?capture renders frame by frame for video export: stage only, no page chrome. */
+  .capture header, .capture footer { display: none; }
+  .capture body { grid-template-rows: 1fr; }
+  .capture #stage { cursor: default; }
+  .capture #stage canvas { transition: none; }
+  .capture .bubble { zoom: 2; }
+  .bubble::after {
+    content: ""; position: absolute; left: 16px; bottom: -7px; width: 12px; height: 12px;
+    background: var(--surface); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    transform: rotate(45deg);
+  }
+  .flip .bubble::after { left: auto; right: 16px; }
+  .bubble .hi { display: block; font: italic 400 36px/1.05 'Newsreader', Georgia, serif; color: var(--text); }
+  .bubble .sub { display: block; font: 500 11px/1.4 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  footer { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; }
+  footer p { margin: 0; max-width: 52ch; color: var(--muted); font-size: 15px; }
+  .actions { display: flex; gap: 10px; }
+  button {
+    font: 500 14px/1 'IBM Plex Sans', system-ui, sans-serif; border-radius: 999px; padding: 11px 18px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  button.primary { background: var(--violet); border-color: var(--violet); color: #FFFFFF; }
+  button:hover { border-color: var(--lilac); }
+  button.primary:hover { background: #4A42A6; }
+  button:focus-visible, #stage:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  @media (max-width: 560px) {
+    header, footer { padding: 16px; }
+    h1 { font-size: 26px; }
+    .bubble .hi { font-size: 30px; }
+  }
+</style>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<header>
+  <h1>Ribo says hi</h1>
+</header>
+
+<main id="stage" tabindex="0" aria-label="Ribo, a lilac and violet ribosome, slides along an amber mRNA strand while a coral amino-acid chain grows from its top, then waves the chain to say hi. Press Enter to wave again.">
+  <div class="anchor" id="anchor" aria-hidden="true">
+    <div class="bubble" id="bubble"><span class="hi">Hi!</span><span class="sub">I'm Ribo</span></div>
+  </div>
+</main>
+
+<footer>
+  <p>No arms, no props: Ribo waves with the one thing it makes, a fresh amino-acid chain. Move your pointer and it looks your way.</p>
+  <div class="actions">
+    <button type="button" class="primary" id="wave">Wave again</button>
+    <button type="button" id="replay">Replay</button>
+  </div>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- Palette (brandbook tokens only) ----------
+const COLOR = {
+  lilac: 0x7F77DD, violet: 0x534AB7, ink: 0x26215C, amber: 0xEF9F27,
+  coral: 0xD85A30, coralLight: 0xF0997B, white: 0xFFFFFF,
+};
+
+// ---------- Proportions, taken from the 200x200 mascot SVGs (1 unit = 46px) ----------
+const LARGE = { rx: 1, ry: 0.78, rz: 0.85 };          // lilac large subunit
+const SMALL = { rx: 0.78, ry: 0.37, rz: 0.66, cy: -0.44 }; // violet small subunit
+const PIVOT_Y = 0.08;  // base of the large subunit, just above the mRNA
+const LCY = 0.78;      // large-subunit centre inside the squashable "upper" group
+const BEADS = 7;
+const BEAD_R = 0.115;
+const SPACING = 0.25;
+const WAVE_SPEED = Math.PI * 2 * 1.5;
+const ENTER = { from: -4.2, duration: 2.6, steps: 6 };
+
+const capture = new URLSearchParams(window.location.search).has('capture');
+if (capture) document.documentElement.classList.add('capture');
+const reduceMotion = !capture && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = document.getElementById('stage');
+const anchor = document.getElementById('anchor');
+const bubble = document.getElementById('bubble');
+
+// ---------- Small helpers ----------
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const approach = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
+const easeInOut = (x) => x * x * (3 - 2 * x);
+const easeOutBack = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2; };
+const spring = (k, d) => ({
+  x: 0, v: 0, k, d,
+  step(dt) { this.v += (-this.x * this.k - this.v * this.d) * dt; this.x += this.v * dt; },
+  kick(impulse) { this.v += impulse; },
+});
+
+// ---------- Renderer, scene, camera ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: capture });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.domElement.setAttribute('aria-hidden', 'true');
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+const LOOK_AT = new THREE.Vector3(0.3, 1.05, 0);
+
+scene.add(new THREE.AmbientLight(0xFFFFFF, 1.35));
+const keyLight = new THREE.DirectionalLight(0xFFFFFF, 1.9);
+keyLight.position.set(-3, 5, 6);
+scene.add(keyLight);
+
+// Three-step toon ramp keeps the flat, illustrated feel of the SVG mascots.
+const ramp = new THREE.DataTexture(new Uint8Array([110, 190, 255]), 3, 1, THREE.RedFormat);
+ramp.minFilter = ramp.magFilter = THREE.NearestFilter;
+ramp.needsUpdate = true;
+const toon = (color) => new THREE.MeshToonMaterial({ color, gradientMap: ramp });
+const flat = (color, extra = {}) => new THREE.MeshBasicMaterial({ color, ...extra });
+const SPHERE = new THREE.SphereGeometry(1, 48, 32);
+
+// ---------- mRNA: an amber wavy strand that passes between the two halves ----------
+function buildMrna() {
+  const points = [];
+  for (let x = -14; x <= 14; x += 0.04) points.push(new THREE.Vector3(x, 0.05 * Math.sin((x / 0.46) * Math.PI * 2), 0));
+  const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), points.length * 2, 0.05, 10, false);
+  return new THREE.Mesh(tube, toon(COLOR.amber));
+}
+scene.add(buildMrna());
+
+// ---------- Soft contact shadow ----------
+function buildShadow() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, 'rgba(38,33,92,0.28)');
+  g.addColorStop(1, 'rgba(38,33,92,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), flat(0xFFFFFF, { map: new THREE.CanvasTexture(canvas), transparent: true, depthWrite: false }));
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = -1.15;
+  return mesh;
+}
+const shadow = buildShadow();
+scene.add(shadow);
+
+// ---------- Ribo ----------
+const ribo = new THREE.Group();
+scene.add(ribo);
+
+const small = new THREE.Mesh(SPHERE, toon(COLOR.violet));
+small.scale.set(SMALL.rx, SMALL.ry, SMALL.rz);
+small.position.y = SMALL.cy;
+ribo.add(small);
+
+const upper = new THREE.Group(); // large subunit + face + chain, squashes about its base
+upper.position.y = PIVOT_Y;
+ribo.add(upper);
+
+const large = new THREE.Mesh(SPHERE, toon(COLOR.lilac));
+large.scale.set(LARGE.rx, LARGE.ry, LARGE.rz);
+large.position.y = LCY;
+upper.add(large);
+
+/** Place an object on the front of the large subunit, facing out along the surface normal. */
+function placeOnFace(obj, x, y, lift) {
+  const z = LARGE.rz * Math.sqrt(Math.max(0, 1 - (x / LARGE.rx) ** 2 - (y / LARGE.ry) ** 2));
+  const normal = new THREE.Vector3(x / LARGE.rx ** 2, y / LARGE.ry ** 2, z / LARGE.rz ** 2).normalize();
+  obj.position.set(x, LCY + y, z).addScaledVector(normal, lift);
+  obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+  upper.add(obj);
+  return obj;
+}
+
+// Eyes are flat decals hugging the body (like the SVG mascots), not bulging spheres.
+const EYE_R = 0.16;
+const PUPIL_Z = 0.022;
+function makeEye(x) {
+  const eye = placeOnFace(new THREE.Group(), x, 0.13, 0.004);
+  const open = new THREE.Group();
+  const white = new THREE.Mesh(new THREE.CircleGeometry(EYE_R, 48), flat(COLOR.white));
+  const pupil = new THREE.Group();
+  pupil.position.z = PUPIL_Z;
+  const iris = new THREE.Mesh(new THREE.CircleGeometry(0.088, 40), flat(COLOR.ink));
+  const shine = new THREE.Mesh(new THREE.CircleGeometry(0.024, 20), flat(COLOR.white));
+  shine.position.set(0.03, 0.034, 0.002);
+  pupil.add(iris, shine);
+  open.add(white, pupil);
+  // Happy closed eye, the "^" arc from the explaining SVG; shown while waving.
+  const happy = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.024, 8, 32, Math.PI), flat(COLOR.ink));
+  happy.position.set(0, -0.04, 0.01);
+  happy.scale.y = 0.001;
+  eye.add(open, happy);
+  return { eye, open, pupil, happy };
+}
+const eyes = [makeEye(-0.35), makeEye(0.35)];
+
+// Mouth: one ink shape, the area between two curves that meet at the corners.
+// Closed it is a thin smile; open it becomes a "D" with the tongue inside, all from one outline.
+const MOUTH = { closed: { w: 0.13, top: 0.06, bottom: 0.1 }, open: { w: 0.145, top: 0.012, bottom: 0.17 } };
+const mouth = placeOnFace(new THREE.Group(), 0, -0.27, 0.01);
+const mouthShape = new THREE.Mesh(new THREE.BufferGeometry(), flat(COLOR.ink));
+const tongue = new THREE.Mesh(new THREE.BufferGeometry(), flat(COLOR.coralLight));
+tongue.position.z = 0.002;
+mouth.add(mouthShape, tongue);
+
+function curveShape(w, upper, lower, xMax = w, steps = 28) {
+  const shape = new THREE.Shape();
+  for (let i = 0; i <= steps; i++) {
+    const x = -xMax + (2 * xMax * i) / steps;
+    const y = upper(x / w, x);
+    if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+  }
+  for (let i = steps; i >= 0; i--) {
+    const x = -xMax + (2 * xMax * i) / steps;
+    shape.lineTo(x, lower(x / w, x));
+  }
+  return new THREE.ShapeGeometry(shape);
+}
+
+let mouthDrawn = -1;
+function drawMouth(m) {
+  if (Math.abs(m - mouthDrawn) < 0.004) return;
+  mouthDrawn = m;
+  const mix = (a, b) => a + (b - a) * m;
+  const w = mix(MOUTH.closed.w, MOUTH.open.w);
+  const top = mix(MOUTH.closed.top, MOUTH.open.top);
+  const bottom = mix(MOUTH.closed.bottom, MOUTH.open.bottom);
+  mouthShape.geometry.dispose();
+  mouthShape.geometry = curveShape(w, (u) => -top * (1 - u * u), (u) => -bottom * (1 - u * u));
+  tongue.geometry.dispose();
+  const tw = 0.55 * w;
+  const floor = (u) => -(bottom - 0.014) * (1 - u * u);
+  tongue.geometry = curveShape(w, (u, x) => floor(u) + 0.065 * m * (1 - (x / tw) ** 2), floor, tw);
+  tongue.visible = m > 0.2;
+}
+drawMouth(0);
+
+const cheeks = [-0.6, 0.6].map((x) => {
+  const cheek = placeOnFace(new THREE.Group(), x, -0.13, 0.012);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(0.1, 32), flat(COLOR.coralLight, { transparent: true, opacity: 0.7 }));
+  disc.scale.y = 0.62;
+  cheek.add(disc);
+  return cheek;
+});
+
+// Amino-acid chain: leaves the top of the large subunit. Bead 0 is the oldest (the tip).
+const chainBase = new THREE.Vector3(0.12, LCY + LARGE.ry * Math.sqrt(1 - 0.12 ** 2) - 0.08, 0.02);
+const beads = Array.from({ length: BEADS }, () => {
+  const bead = new THREE.Mesh(SPHERE, toon(COLOR.coral));
+  bead.scale.setScalar(0.0001);
+  upper.add(bead);
+  return bead;
+});
+
+// ---------- Animation state ----------
+const state = {
+  phase: 'enter', phaseT: 0, idleT: 0, t: 0,
+  len: 0, lenTarget: 0, step: -1,
+  wave: 0, mouth: 0, blush: 1, lean: 0, x: ENTER.from,
+  blinkClock: 1, nextBlink: 2.5,
+  look: new THREE.Vector2(), lookTarget: new THREE.Vector2(),
+  pointer: null, hiFired: new Set(),
+};
+const squash = spring(170, 10);
+
+function resetToStart() {
+  Object.assign(state, { phase: 'enter', phaseT: 0, idleT: 0, len: 0, lenTarget: 0, step: -1, wave: 0, mouth: 0, x: ENTER.from });
+  state.hiFired.clear();
+  setBubble(false);
+}
+
+function sayHi() {
+  if (state.phase === 'enter' || state.phase === 'arrive') return;
+  state.phase = 'hi';
+  state.phaseT = 0;
+  state.hiFired.clear();
+}
+
+// The bubble pop is a spring stepped with the scene (not a CSS transition), so video export is frame-exact.
+const bubblePop = { x: 0, v: 0, target: 0 };
+function setBubble(show) { bubblePop.target = show ? 1 : 0; }
+function updateBubble(dt) {
+  bubblePop.v += ((bubblePop.target - bubblePop.x) * 260 - bubblePop.v * 17) * dt;
+  bubblePop.x += bubblePop.v * dt;
+  const scale = 0.2 + 0.8 * Math.max(0, bubblePop.x);
+  bubble.style.transform = `scale(${scale})`;
+  bubble.style.opacity = String(clamp(bubblePop.x * 1.6, 0, 1));
+}
+function blink() { state.blinkClock = 0; state.nextBlink = 2.5 + Math.random() * 3; }
+
+// Absolute angle (from vertical, + leans right) of chain segment j.
+function segmentAngle(j, t, w) {
+  const u = Math.min(j / (BEADS - 1), 1);
+  const curl = 0.55 + j * 0.17 + 0.06 * Math.sin(1.4 * t - j * 0.5);
+  const wave = 0.05 + j * 0.03 + (0.22 + 0.5 * u) * Math.sin(WAVE_SPEED * t - j * 0.6);
+  return curl + (wave - curl) * w;
+}
+
+function chainPoint(s, t, w, out) {
+  out.copy(chainBase);
+  for (let j = 0, left = s; left > 0 && j < 24; j++) {
+    const theta = segmentAngle(j, t, w);
+    const step = Math.min(left, SPACING);
+    out.x += Math.sin(theta) * step;
+    out.y += Math.cos(theta) * step;
+    left -= step;
+  }
+  return out;
+}
+
+// ---------- Phases ----------
+function updateEnter(dt) {
+  const p = clamp(state.phaseT / ENTER.duration, 0, 1);
+  const stepF = p * ENTER.steps;
+  const k = Math.min(Math.floor(stepF), ENTER.steps - 1);
+  const frac = p >= 1 ? 1 : stepF - k;
+  const prevX = state.x;
+  state.x = ENTER.from * (1 - (k + easeInOut(Math.min(1, frac / 0.55))) / ENTER.steps);
+  state.lean = approach(state.lean, -((state.x - prevX) / Math.max(dt, 1e-4)) * 0.035, 10, dt);
+  if (k !== state.step) {           // one ratchet step = one new residue on the chain
+    state.step = k;
+    state.lenTarget = k + 1;
+    squash.kick(-0.7);
+  }
+  state.lookTarget.set(0.6, -0.55);  // reading the strand ahead
+  if (p >= 1) { state.phase = 'arrive'; state.phaseT = 0; state.lenTarget = BEADS; squash.kick(-1); }
+}
+
+function updateArrive() {
+  state.lean = 0;
+  state.lookTarget.set(0, 0);
+  if (state.phaseT > 0.25 && !state.hiFired.has('blink')) { state.hiFired.add('blink'); blink(); }
+  if (state.phaseT > 0.7) { state.phase = 'idle'; sayHi(); }
+}
+
+function updateHi() {
+  const h = state.phaseT;
+  const once = (key, at, fn) => { if (h >= at && !state.hiFired.has(key)) { state.hiFired.add(key); fn(); } };
+  once('anticipate', 0, () => squash.kick(-1.2));
+  once('stretch', 0.22, () => squash.kick(1.8));
+  once('show', 0.3, () => setBubble(true));
+  once('hide', 3.3, () => setBubble(reduceMotion));
+  state.waveTarget = h > 0.25 && h < 2.7 ? 1 : 0;
+  state.mouthTarget = h > 0.25 && h < 2.9 ? 1 : 0;
+  state.lookTarget.set(0, 0.05);
+  if (h > 3.6) { state.phase = 'idle'; state.idleT = 0; }
+}
+
+function updateIdle(dt) {
+  state.idleT += dt;
+  state.waveTarget = 0;
+  state.mouthTarget = 0;
+  // Soft, mostly-downward glances (back to reading) rather than a fixed stare at the viewer.
+  if (state.pointer) state.lookTarget.copy(state.pointer).multiplyScalar(0.7);
+  else state.lookTarget.set(0.45 * Math.sin(state.t * 0.45), -0.3 + 0.25 * Math.sin(state.t * 0.6));
+  if (!reduceMotion && state.idleT > 7.5) sayHi();
+}
+
+// ---------- Per-frame ----------
+const tmp = new THREE.Vector3();
+const eyeCentre = new THREE.Vector3(), rayFrom = new THREE.Vector3(), rayTo = new THREE.Vector3();
+const GAZE_RANGE = 0.05;
+
+/**
+ * Both eyes sit on a curved body and face slightly outward, so moving each pupil by the same
+ * local offset makes them splay apart on screen. Instead, cast a ray from the camera through the
+ * point the pupil should appear at and drop the pupil where it meets the eye's plane: from the
+ * viewer's side the two pupils always line up.
+ */
+function aimPupil({ eye, pupil }) {
+  eye.getWorldPosition(eyeCentre);
+  rayTo.set(eyeCentre.x + state.look.x * GAZE_RANGE, eyeCentre.y + state.look.y * GAZE_RANGE, eyeCentre.z);
+  eye.worldToLocal(rayFrom.copy(camera.position));
+  eye.worldToLocal(rayTo);
+  const t = (PUPIL_Z - rayFrom.z) / (rayTo.z - rayFrom.z);
+  const x = rayFrom.x + (rayTo.x - rayFrom.x) * t;
+  const y = rayFrom.y + (rayTo.y - rayFrom.y) * t;
+  const limit = EYE_R - 0.088 - 0.01;
+  const len = Math.hypot(x, y);
+  const k = len > limit ? limit / len : 1;
+  pupil.position.set(x * k, y * k, PUPIL_Z);
+}
+
+function update(dt) {
+  state.t += dt;
+  state.phaseT += dt;
+  if (state.phase === 'enter') updateEnter(dt);
+  else if (state.phase === 'arrive') updateArrive();
+  else if (state.phase === 'hi') updateHi();
+  else updateIdle(dt);
+
+  squash.step(dt);
+  state.len = approach(state.len, state.lenTarget, 7, dt);
+  state.wave = approach(state.wave, state.waveTarget ?? 0, 6, dt);
+  state.mouth = approach(state.mouth, state.mouthTarget ?? 0, 12, dt);
+  state.blush = approach(state.blush, state.phase === 'hi' ? 1.3 : 1, 5, dt);
+  updateBubble(dt);
+  state.look.x = approach(state.look.x, state.lookTarget.x, 4, dt);
+  state.look.y = approach(state.look.y, state.lookTarget.y, 4, dt);
+
+  // Body
+  const calm = reduceMotion && state.phase !== 'hi';
+  const breathe = calm ? 0 : 0.008 * Math.sin(state.t * 2);
+  const s = clamp(squash.x * 0.045, -0.08, 0.08) + breathe;
+  ribo.position.x = state.x;
+  upper.scale.set(1 - s * 0.6, 1 + s, 1 - s * 0.6);
+  small.scale.y = SMALL.ry * (1 - s * 0.35);
+  upper.rotation.z = state.lean - 0.05 * state.wave * Math.sin(WAVE_SPEED * state.t);
+  upper.rotation.y = approach(upper.rotation.y, state.phase === 'idle' ? state.look.x * 0.12 : 0, 3, dt);
+  upper.rotation.x = approach(upper.rotation.x, state.phase === 'idle' ? -state.look.y * 0.04 : 0, 3, dt);
+  shadow.position.x = state.x;
+  shadow.scale.set(2.3 * (1 + s * 0.6), 0.75 * (1 + s * 0.6), 1);
+
+  // Face
+  state.blinkClock += dt;
+  if (!calm && state.blinkClock > state.nextBlink) blink();
+  const lid = state.blinkClock < 0.16 ? 1 - Math.sin((state.blinkClock / 0.16) * Math.PI) * 0.92 : 1;
+  const happy = clamp(state.wave * 1.4, 0, 1);
+  ribo.updateMatrixWorld(true);
+  for (const e of eyes) {
+    e.open.scale.y = Math.max(0.001, lid * (1 - happy));
+    e.happy.scale.y = Math.max(0.001, happy);
+    aimPupil(e);
+  }
+  drawMouth(state.mouth);
+  for (const cheek of cheeks) cheek.scale.setScalar(state.blush);
+
+  // Chain
+  const chainT = calm ? 0 : state.t;
+  beads.forEach((bead, k) => {
+    const grown = clamp(state.len - k, 0, 1);
+    const r = BEAD_R * Math.max(0.0001, easeOutBack(grown));
+    chainPoint(Math.max(0, state.len - 1 - k) * SPACING, chainT, state.wave, bead.position);
+    bead.scale.set(r / upper.scale.x, r / upper.scale.y, r / upper.scale.z);
+  });
+}
+
+// ---------- Speech bubble follows the chain tip ----------
+let stageW = 0, stageH = 0;
+function placeBubble() {
+  beads[0].getWorldPosition(tmp);
+  tmp.y += 0.18;
+  tmp.project(camera);
+  const sx = (tmp.x + 1) / 2 * stageW;
+  const sy = (1 - tmp.y) / 2 * stageH;
+  const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+  const flip = sx + 14 + bw > stageW - 12;
+  const left = clamp(flip ? sx - 14 - bw : sx + 14, 12, Math.max(12, stageW - bw - 12));
+  const top = clamp(sy - bh - 12, 8, Math.max(8, stageH - bh - 8));
+  anchor.classList.toggle('flip', flip);
+  anchor.style.transform = `translate(${left}px, ${top}px)`;
+}
+
+// ---------- Layout ----------
+function fit() {
+  stageW = stage.clientWidth;
+  stageH = stage.clientHeight;
+  renderer.setSize(stageW, stageH, false);
+  camera.aspect = stageW / Math.max(1, stageH);
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const dist = Math.max(6.4 / 2 / t, 5.4 / 2 / (t * camera.aspect));
+  camera.position.set(LOOK_AT.x, LOOK_AT.y + dist * 0.12, dist);
+  camera.lookAt(LOOK_AT);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(fit).observe(stage);
+fit();
+
+// ---------- Input ----------
+const centre = new THREE.Vector3();
+stage.addEventListener('pointermove', (e) => {
+  const rect = stage.getBoundingClientRect();
+  upper.localToWorld(centre.set(0, LCY, 0)).project(camera);
+  const cx = (centre.x + 1) / 2 * rect.width, cy = (1 - centre.y) / 2 * rect.height;
+  state.pointer = new THREE.Vector2(
+    clamp((e.clientX - rect.left - cx) / (rect.width * 0.35), -1, 1),
+    clamp(-(e.clientY - rect.top - cy) / (rect.height * 0.35), -1, 1),
+  );
+});
+stage.addEventListener('pointerleave', () => { state.pointer = null; });
+stage.addEventListener('click', sayHi);
+stage.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sayHi(); } });
+document.getElementById('wave').addEventListener('click', sayHi);
+document.getElementById('replay').addEventListener('click', () => { resetToStart(); if (reduceMotion) skipIntro(); });
+
+// Reduced motion: skip the entrance, hold a still, friendly pose with the greeting showing.
+function skipIntro() {
+  Object.assign(state, { phase: 'idle', x: 0, len: BEADS, lenTarget: BEADS, idleT: 0 });
+  setBubble(true);
+}
+if (reduceMotion) skipIntro();
+
+// ---------- Loop ----------
+const clock = new THREE.Clock();
+function frame() {
+  update(Math.min(clock.getDelta(), 1 / 30));
+  renderer.render(scene, camera);
+  placeBubble();
+  requestAnimationFrame(frame);
+}
+renderer.domElement.classList.add('ready');
+if (capture) {
+  // Video export: an exporter calls step(1 / fps) and screenshots each frame.
+  window.riboCapture = {
+    step(dt) { update(dt); renderer.render(scene, camera); placeBubble(); },
+    fontsReady: document.fonts.ready.then(() => true),
+  };
+} else {
+  frame();
+}
+</script>
+</body>
+</html>
