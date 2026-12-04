@@ -1,6 +1,6 @@
 ---
 name: Ribo (BioNews Europe)
-description: "Genetics, translated. A ribosome-inspired visual system pairing lilac/violet/ink editorial clarity with amber mRNA ribbons and coral amino-acid accents."
+description: "Bioengineering, translated. A ribosome-inspired visual system pairing lilac/violet/ink editorial clarity with amber mRNA ribbons and coral amino-acid accents."
 colors:
   lilac: "#7F77DD"
   violet: "#534AB7"
@@ -101,7 +101,7 @@ components:
 
 **Creative North Star: "The Ribosome Translator"**
 
-Ribo (*"Genetics, translated."*) is built around a single biological metaphor: the ribosome reads genetic code and translates it into working protein. Every visual element in the system—from the split two-subunit wordmark to the wavy mRNA section dividers and coral amino-acid beads—embodies that translation from raw scientific literature into clear, human knowledge for the next generation of biologists.
+Ribo (*"Bioengineering, translated."*) is built around a single biological metaphor: the ribosome reads genetic code and translates it into working protein. Every visual element in the system—from the split two-subunit wordmark to the wavy mRNA section dividers and coral amino-acid beads—embodies that translation from raw scientific literature into clear, human knowledge for the next generation of biologists.
 
 Replacing the earlier green/botanical palette, Ribo sets itself apart from conventional green-and-blue science branding through a disciplined purple architecture (`lilac`, `violet`, and deep `ink`) paired with `mrna-amber` for code and `amino-coral` for output. This guideline governs the **Web App & Directory** (Astro conference directory, filters, Leaflet map, `/monitor`), the **Editorial Blog & Weekly Newsletter**, and **Social & Visual Templates** (`1080×1350` and `1080×1920`), alongside the authoritative SVG logo family in `docs/brand/logos/`.
 
@@ -147,13 +147,13 @@ Purple does the talking: roughly **60%** white or mist (`#FFFFFF` / `#EEEDFE`), 
 **Editorial Voice Font:** `Newsreader Italic` (fallback: `Georgia, serif`)
 **Label & Sequence Font:** `IBM Plex Mono` (fallback: `ui-monospace, monospace`)
 
-**Character:** Clear, modern, and unpretentious—like a lab partner who aced genetics. `IBM Plex Sans` anchors all UI and body reading, `Newsreader Italic` adds editorial warmth to taglines and quotes, and `IBM Plex Mono` frames DOIs, preprints, and codon sequences.
+**Character:** Clear, modern, and unpretentious—like a friend who aced bioengineering. `IBM Plex Sans` anchors all UI and body reading, `Newsreader Italic` adds editorial warmth to taglines and quotes, and `IBM Plex Mono` frames DOIs, preprints, and codon sequences.
 
 ### Hierarchy
 - **Display** (600 weight, `2.5rem` / 40px, `1.1` line-height, `-0.02em` tracking): Hero headlines and large editorial titles.
 - **Headline** (600 weight, `1.875rem` / 30px, `1.2` line-height, `-0.01em` tracking): Major section headings (32px+ eligible for `The Cut` split treatment, max one per page).
 - **Title** (600 weight, `1.125rem` / 18px, `1.2` line-height): Card titles, event names, and subsection headings.
-- **Editorial** (400 italic weight, `1.75rem`–`2.125rem`, `1.2`–`1.3` line-height): Brand tagline (*"Genetics, translated."*), pull quotes, and editorial commentary in `Newsreader Italic`.
+- **Editorial** (400 italic weight, `1.75rem`–`2.125rem`, `1.2`–`1.3` line-height): Brand tagline (*"Bioengineering, translated."*), pull quotes, and editorial commentary in `Newsreader Italic`.
 - **Body** (400 weight, `1rem` / 16px, `1.65` line-height, `64ch` max measure): Long-form explainers, newsletter prose, and event descriptions.
 - **Label** (500 weight, `0.75rem` / 12px, `1.2` line-height, `+0.08em` tracking, uppercase): Section kickers, DOI strings, preprint tags, and tabular counts in `IBM Plex Mono`.
 
@@ -208,8 +208,15 @@ Approachable, modern scientific geometry: smooth rounded containers paired with 
 - **Background:** `surface-white` (`#FFFFFF`) on `page-light` (`#FBFAFF`), or `surface-dark` (`#1D1940`) on `page-dark` (`#14112B`).
 - **Border:** `1px solid #E4E1F5` (light) / `1px solid #332E5E` (dark).
 
+### Mascot (`docs/brand/mascot/`)
+- **What it is:** the logo's ribosome as a character. Lilac large subunit on top, violet small subunit below, amber mRNA between them, coral amino-acid chain out of the top.
+- **Expressions map to content:** Reading (explainers, default), Big discovery (major results), Myth-busting (hype checks, preprint caveats), Polysome (events and conferences), Explaining (science-communication guides).
+- **Rules:** no arms, legs, clothes or props; palette colours only (keep the white eyes on dark); never inside or next to the logo; off serious topics (patient harm, misconduct, deaths); minimum 48px tall, else use the symbol.
+- **Where:** social posts and covers, newsletter section markers, empty states, loading screens, 404 pages, stickers and event badges. A 3D waving version lives in `docs/brand/mascot/ribo-hi-3d.html`.
+
 ### Voice & Editorial Copy
-- **Persona:** *"A friend who aced genetics"* — curious, warm, precise, zero gatekeeping.
+- **Persona:** *"A friend who aced bioengineering"* — curious, warm, precise, a little funny, zero gatekeeping.
+- **Principles (brandbook §04):** plain international English for second-language readers (short sentences, no idioms, technical terms kept and explained once); conversational, not academic (first and second person, active voice); visual and mobile first (one idea per screen); honest about the work (failed experiments, doubts and careers, not only breakthroughs).
 - **Rigour:** Lead with why it matters, cite exact numbers (*"In mice, 7 of 10 treated animals"*), and explicitly flag preprints (*"Preprint, not yet peer reviewed"*).
 - **Naming:** `Ribo` (capital R) in prose, `ribo` (lowercase) in logo; never `RIBO`, `Ribo's site`, or `The Ribo`.
 

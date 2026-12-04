@@ -1,8 +1,8 @@
-# BioNews Europe — Agent Context
+# Ribo (BioNews Europe) — Agent Context
 
 ## Overview
 
-BioNews Europe is a live directory and automated monitor of European biology conferences, congresses, symposia, and workshops. It combines an Astro 5 SSR web application, a SQLite-backed event store (`node:sqlite`), automated source scrapers, a Leaflet.js geographic map, and iCal/RSS/JSON syndication.
+The site is **Ribo Europe**, the events directory (the "Meet" pillar) of the Ribo brand; the codebase keeps its earlier name, BioNews Europe (`bionews`). It is a live directory and automated monitor of European biology conferences, congresses, symposia, and workshops. It combines an Astro 5 SSR web application, a SQLite-backed event store (`node:sqlite`), automated source scrapers, a Leaflet.js geographic map, and iCal/RSS/JSON syndication.
 
 **Stack:** Astro 5 (`@astrojs/node`) + TypeScript (strict) + Tailwind CSS v4 + `node:sqlite` + Leaflet 1.9.4 + Cheerio
 **Architecture:** SSR pages & JSON/iCal/RSS API routes (`src/pages/`) over a shared DB/scraper library (`src/db/`, `src/lib/`).
@@ -12,7 +12,7 @@ BioNews Europe is a live directory and automated monitor of European biology con
 ```
 src/
 ├── db/          # node:sqlite connection, queries, seed data
-├── layouts/     # BaseLayout.astro (Nordic Herbarium shell)
+├── layouts/     # BaseLayout.astro (Ribo brand shell)
 ├── lib/         # format, geo, types, upsert, scrapers/
 ├── pages/       # index.astro, monitor.astro, events/[slug].astro, api/
 ├── scripts/     # CLI monitor runner
@@ -33,7 +33,7 @@ docs/
 - **Pages & API routes (`src/pages/`)** call `src/db/` and `src/lib/` helpers; never embed raw SQL in `.astro` templates.
 - **Database (`src/db/`)** owns schema initialization and queries; uses `node:sqlite` (`DatabaseSync`).
 - **Scrapers (`src/lib/scrapers/`)** normalize external HTML/JSON into typed event inputs and never throw unhandled across the batch.
-- **Visual System:** All UI work must follow [DESIGN.md](DESIGN.md) and the [Ribo Brandbook](docs/brand/index.html) ("Genetics, translated.").
+- **Visual System:** All UI work must follow [DESIGN.md](DESIGN.md) and the [Ribo Brandbook](docs/brand/index.html) ("Bioengineering, translated.").
 
 ## Tooling Reference
 

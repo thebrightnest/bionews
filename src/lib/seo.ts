@@ -6,7 +6,7 @@ export const DEFAULT_DESCRIPTION =
   'Live directory of European biology conferences, congresses, symposia and workshops, with abstract and registration deadlines, a map, and iCal/RSS feeds.';
 export const DEFAULT_OG_IMAGE = '/og/og-default.png';
 export const DEFAULT_OG_IMAGE_ALT =
-  'Ribo Europe: European biology conferences, symposia and deadlines. Genetics, translated.';
+  'Ribo Europe: European biology conferences, symposia and deadlines. Bioengineering, translated.';
 export const THEME_COLOR = '#26215C';
 
 const DESCRIPTION_MAX = 160;

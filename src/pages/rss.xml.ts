@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { queryEvents } from '../db/index';
+import { SITE_NAME, resolveSiteUrl } from '../lib/seo';
 
 function escapeXml(str: string): string {
   return str
@@ -10,8 +11,9 @@ function escapeXml(str: string): string {
     .replace(/'/g, '&apos;');
 }
 
-export const GET: APIRoute = ({ url }) => {
-  const origin = url.origin;
+export const GET: APIRoute = ({ site, url }) => {
+  // Public origin, not the request origin (which is https://localhost behind the proxy).
+  const origin = resolveSiteUrl(site, url).origin;
   const events = queryEvents().slice(0, 30);
 
   const items = events
@@ -30,7 +32,7 @@ export const GET: APIRoute = ({ url }) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>BioNews Europe — European Biology Conferences &amp; Congresses</title>
+    <title>${escapeXml(`${SITE_NAME}: upcoming biology events`)}</title>
     <link>${escapeXml(origin)}</link>
     <description>Monitored biology conferences, congresses, and workshops across Europe.</description>
     <language>en</language>${items}

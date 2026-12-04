@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getEventBySlug, queryEvents } from '../../db/index';
+import { SITE_NAME } from '../../lib/seo';
 
 function escapeIcs(text: string): string {
   return text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
@@ -16,14 +17,15 @@ export const GET: APIRoute = ({ url }) => {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//BioNews Europe//Biology Events Monitor//EN',
+    `PRODID:-//${SITE_NAME}//Biology Events Monitor//EN`,
     'CALSCALE:GREGORIAN',
-    'X-WR-CALNAME:BioNews Europe — Biology Conferences',
+    `X-WR-CALNAME:${SITE_NAME}: biology conferences`,
   ];
 
   for (const ev of events) {
     lines.push(
       'BEGIN:VEVENT',
+      // Keep the old UID domain: changing it would duplicate events in subscribed calendars.
       `UID:${ev.slug}@bionews.europe`,
       `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
       `DTSTART;VALUE=DATE:${toIcsDate(ev.start_date)}`,
@@ -42,7 +44,7 @@ export const GET: APIRoute = ({ url }) => {
     status: 200,
     headers: {
       'Content-Type': 'text/calendar; charset=utf-8',
-      'Content-Disposition': slug ? `attachment; filename="${slug}.ics"` : 'inline; filename="bionews-europe.ics"',
+      'Content-Disposition': slug ? `attachment; filename="${slug}.ics"` : 'inline; filename="ribo-europe.ics"',
     },
   });
 };

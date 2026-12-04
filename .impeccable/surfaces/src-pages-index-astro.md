@@ -7,6 +7,8 @@ related_targets: ["src/layouts/BaseLayout.astro"]
 
 # Surface Brief: BioNews Europe Directory & Monitor (`src/pages/index.astro`)
 
+> **Superseded.** This Nordic Herbarium direction (green/terracotta palette, `BN` mark) was replaced by the Ribo identity in commit 6766a69. Use `DESIGN.md` and the brandbook (`docs/brand/index.html`, v1.1) for the current visual system; the contract below is kept for history only.
+
 - **Mode:** Operate
 - **Audience:** Early-career biologists, BSc/MSc/PhD students, and life-science researchers in Europe.
 - **Job:** Discover European biology conferences, filter by discipline/country/open abstract deadlines, inspect geographic distribution on the Leaflet map, and verify automated monitor health.

@@ -1,4 +1,4 @@
-# BioNews Europe — Engineering Conventions
+# Ribo (BioNews Europe) — Engineering Conventions
 
 ## Directory Structure
 - `src/pages/`: Astro SSR routes (`/`, `/monitor`, `/events/[slug]`, `/rss.xml`) and API endpoints (`src/pages/api/`).

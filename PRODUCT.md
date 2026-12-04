@@ -37,14 +37,17 @@ Unlike generic event aggregators or static society calendars, BioNews Europe com
 
 ## Brand Commitments
 
-- **Name & Brandbook:** **Ribo** (*"Genetics, translated."* — Brandbook v1.0 in `docs/brand/index.html`, Editor: Daniela Rocha), governing the BioNews Europe directory, editorial/newsletter surfaces, and social templates. Write `Ribo` (capital R) in running text and `ribo` (lowercase) in the logo; never `RIBO`, `Ribo's site`, or `The Ribo`.
+- **Name & Brandbook:** **Ribo** (*"Bioengineering, translated."* — Brandbook v1.1 in `docs/brand/index.html`, Editor: Daniela Rocha), governing the BioNews Europe directory, editorial/newsletter surfaces, and social templates. Write `Ribo` (capital R) in running text and `ribo` (lowercase) in the logo; never `RIBO`, `Ribo's site`, or `The Ribo`.
 - **Logo Assets:** Nine-variant SVG logo system in `docs/brand/logos/` generated from `docs/brand/build-logos.mjs`.
-- **Editorial Voice:** *"A friend who aced genetics"* — curious, warm, scientifically rigorous, clear, and accessible without gatekeeping.
+- **Positioning (Brandbook v1.1):** For a new generation of scientists and engineers (roughly under 35–40), Ribo explains the latest in bioengineering for health, lists the events worth attending in Europe, and shows how science can be told better. The promise is *Read, Meet, Tell*; this directory is the **Meet** pillar. Ribo covers the field worldwide; only the events are European.
+- **Editorial Voice:** *"A friend who aced bioengineering"* — curious, warm, precise, a little funny, and accessible without gatekeeping. Plain international English for second-language readers; preprints always labelled.
+- **Mascot:** Ribo the ribosome (`docs/brand/mascot/`), with expressions mapped to content types; the Polysome expression marks events.
+- **Open brand decisions (from the brandbook):** lead product (newsletter or events directory first), whether BioNews stays a separate Portuguese-language brand, and a visible credibility/verification method. The directory's scope and copy ("European biology conferences") are not yet aligned with the bioengineering-for-health positioning.
 
 ## Evidence on Hand
 
 - Live Astro codebase in `src/pages/index.astro`, `src/layouts/BaseLayout.astro`, `src/styles/global.css`, `src/lib/scrapers/`, and `src/db/seed.ts`.
-- Ribo Brandbook v1.0 (`docs/brand/index.html`), logo generator (`docs/brand/build-logos.mjs`), and SVG logo family (`docs/brand/logos/`).
+- Ribo Brandbook v1.1 (`docs/brand/index.html`), logo generator (`docs/brand/build-logos.mjs`), SVG logo family (`docs/brand/logos/`), mascot set (`docs/brand/mascot/`), and web icons and share image (`docs/brand/build-web-assets.mjs`).
 - Reference profile and editorial architecture in `/Users/pedrorocha/Downloads/daniela-profile-and-bionews-setup.md` (Daniela Gonçalves Rocha's scientific background, BioEvents Europe spec, and editorial/newsletter/social format structures).
 - *Absences:* No live analytics data connected in this repo, and no custom photography assets committed yet.
 
